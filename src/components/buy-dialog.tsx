@@ -48,7 +48,7 @@ export function BuyDialog({
             alt=""
             width={56}
             height={78}
-            className="rounded-[2px] ring-1 ring-gold/30"
+            className="h-auto w-14 rounded-[2px] ring-1 ring-gold/30"
           />
           <div className="flex flex-col gap-1">
             <p className="eyebrow">Eden&rsquo;s Echo · {book.label}</p>

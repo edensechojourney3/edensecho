@@ -123,11 +123,11 @@ export default function HomePage() {
                 <BookCover book={book} sizes="(min-width: 768px) 300px, 80vw" />
               </Link>
               <p className="eyebrow mt-8">{book.label}</p>
-              <h3 className="mt-2 font-display text-2xl tracking-wide text-gold-bright">
+              <h3 className="mt-2 md:min-h-[4rem] font-display text-2xl tracking-wide text-balance text-gold-bright">
                 <Link href={`/books/${book.slug}/`}>{book.title}</Link>
               </h3>
-              <p className="mt-3 max-w-xs font-serif text-lg text-muted-foreground italic">{book.hook}</p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <p className="mt-3 mb-6 max-w-xs font-serif text-lg text-muted-foreground italic">{book.hook}</p>
+              <div className="mt-auto flex flex-wrap justify-center gap-3">
                 <Link
                   href={`/books/${book.slug}/`}
                   className={cn(buttonVariants({ variant: "ghost" }), "h-11 font-display tracking-[0.15em] text-gold uppercase")}
