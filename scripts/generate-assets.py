@@ -128,7 +128,6 @@ def main() -> None:
         fronts.append(front)
         (PUBLIC / "covers").mkdir(parents=True, exist_ok=True)
         front.save(PUBLIC / "covers" / f"{slug}.webp", quality=90, method=6)
-        wrap_img.save(PUBLIC / "covers" / f"{slug}-full-wrap.webp", quality=85, method=6)
 
     # Tree-of-life emblem from the Book One spine.
     wrap_img = Image.open(src / "cover-book-1.png").convert("RGB")

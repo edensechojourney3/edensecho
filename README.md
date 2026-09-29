@@ -151,5 +151,6 @@ python3 scripts/generate-assets.py <folder-with-cover-book-1/2/3.png> <font-dir>
 
 - `next.config.ts` uses `output: "export"`, `trailingSlash: true` and unoptimized images. Don't add API routes,
   server actions, middleware or anything that needs a running server—GitHub Pages can't run them.
-- The Book Two back cover names **"Thorne"** among the leads, while the manuscript and glossary use **Bram**. The
-  site reproduces the jacket copy verbatim; edit `src/content/books.ts` if the jacket changes.
+- **Book Two is in "coming soon" mode.** In `src/content/books.ts` it has a `comingSoon` line and no `text`, so
+  its page, the home page and the books index show only its title, cover and buy/notify button. To publish its
+  blurb, introduction, excerpt and contents, add a `text: { ... }` block shaped like Books One and Three.

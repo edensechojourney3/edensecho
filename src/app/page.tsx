@@ -29,6 +29,7 @@ const bookJsonLd = {
 
 export default function HomePage() {
   const [first] = books;
+  const opening = first.text?.excerpt;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bookJsonLd) }} />
@@ -126,7 +127,7 @@ export default function HomePage() {
               <h3 className="mt-2 md:min-h-[4rem] font-display text-2xl tracking-wide text-balance text-gold-bright">
                 <Link href={`/books/${book.slug}/`}>{book.title}</Link>
               </h3>
-              <p className="mt-3 mb-6 max-w-xs font-serif text-lg text-muted-foreground italic">{book.hook}</p>
+              <p className="mt-3 mb-6 max-w-xs font-serif text-lg text-muted-foreground italic">{book.text?.hook ?? book.comingSoon}</p>
               <div className="mt-auto flex flex-wrap justify-center gap-3">
                 <Link
                   href={`/books/${book.slug}/`}
@@ -165,21 +166,23 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-[1fr_1.2fr]">
-        <div className="relative rounded-xl border border-gold/20 bg-card p-8 md:p-12">
-          <CornerFrame />
-          <p className="eyebrow">From {first.excerpt.chapter}</p>
-          <p className="mt-6 font-serif text-2xl leading-snug text-parchment md:text-3xl">
-            <span className="float-left mr-3 font-display text-6xl leading-[0.8] text-gold">M</span>
-            aya Voss-Keda had seventeen minutes to decide whether she was still the woman she had spent twenty-eight
-            years pretending to be.
-          </p>
-          <Link
-            href={`/books/${first.slug}/#excerpt`}
-            className={cn(buttonVariants({ variant: "ghost" }), "mt-6 -ml-3 h-11 font-display tracking-[0.15em] text-gold uppercase")}
-          >
-            Read the opening <ArrowRightIcon />
-          </Link>
-        </div>
+        {opening && (
+          <div className="relative rounded-xl border border-gold/20 bg-card p-8 md:p-12">
+            <CornerFrame />
+            <p className="eyebrow">From {opening.chapter}</p>
+            <p className="mt-6 font-serif text-2xl leading-snug text-parchment md:text-3xl">
+              <span className="float-left mr-3 font-display text-6xl leading-[0.8] text-gold">M</span>
+              aya Voss-Keda had seventeen minutes to decide whether she was still the woman she had spent twenty-eight
+              years pretending to be.
+            </p>
+            <Link
+              href={`/books/${first.slug}/#excerpt`}
+              className={cn(buttonVariants({ variant: "ghost" }), "mt-6 -ml-3 h-11 font-display tracking-[0.15em] text-gold uppercase")}
+            >
+              Read the opening <ArrowRightIcon />
+            </Link>
+          </div>
+        )}
         <div className="flex flex-col gap-5">
           <SectionHeading align="left" eyebrow="The reader list" title="Hear it first.">
             Release dates, new formats, signed editions and the occasional dispatch from the Reclaimed Territories.

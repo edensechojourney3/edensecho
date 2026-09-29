@@ -38,8 +38,16 @@ export default function BooksPage() {
               <h2 className="font-display text-gilded text-3xl tracking-wide md:text-4xl">
                 <Link href={`/books/${book.slug}/`}>{book.title}</Link>
               </h2>
-              <p className="font-display text-sm tracking-[0.2em] text-parchment uppercase">{book.blurb[0]}</p>
-              <p className="font-serif text-lg leading-relaxed text-muted-foreground md:text-xl">{book.blurb[1]}</p>
+              {book.text ? (
+                <>
+                  <p className="font-display text-sm tracking-[0.2em] text-parchment uppercase">{book.text.blurb[0]}</p>
+                  <p className="font-serif text-lg leading-relaxed text-muted-foreground md:text-xl">
+                    {book.text.blurb[1]}
+                  </p>
+                </>
+              ) : (
+                <p className="font-display text-sm tracking-[0.2em] text-parchment uppercase">{book.comingSoon}</p>
+              )}
               <div className="mt-2 flex flex-wrap gap-3">
                 <BuyDialog book={book} />
                 <Link
@@ -49,7 +57,7 @@ export default function BooksPage() {
                     "h-11 font-display tracking-[0.15em] text-gold uppercase"
                   )}
                 >
-                  Details & excerpt <ArrowRightIcon />
+                  {book.text ? "Details & excerpt" : "View the book"} <ArrowRightIcon />
                 </Link>
               </div>
             </div>
