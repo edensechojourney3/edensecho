@@ -148,10 +148,22 @@ subpath, or the reverse, styles and images won't load.
 
 ## Regenerating images
 
-Cover crops, the tree emblem, favicons and Open Graph images are generated from the full-wrap cover files:
+The emblem (header, footer, author page), favicon, Apple touch icon and PWA icons are generated from the square
+emblem artwork in `assets/brand/emblem.png`. To change the logo, replace that file and run:
 
 ```bash
 pip install pillow
+python3 scripts/generate-icons.py
+```
+
+This writes `public/brand/emblem.webp` (448px) and `emblem-96.webp`, `public/favicon.ico` (16/32/48), and in
+`public/icons/`: round `favicon-32.png` and `favicon-192.png`, `apple-touch-icon.png` (180px), and the PWA icons
+`icon-192.png` and `icon-512.webp`. The favicons are linked in `src/app/layout.tsx` and the PWA icons in
+`src/app/manifest.ts`.
+
+Cover crops and Open Graph images are generated from the full-wrap cover files:
+
+```bash
 # Cinzel.ttf and Cormorant.ttf from Google Fonts in <font-dir>
 python3 scripts/generate-assets.py <folder-with-cover-book-1/2/3.png> <font-dir>
 ```

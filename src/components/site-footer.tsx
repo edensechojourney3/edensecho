@@ -22,7 +22,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <Image src={asset("/brand/emblem.webp")} alt="" width={44} height={44} className="rounded-full ring-1 ring-gold/40" />
+            <Image src={asset("/brand/emblem-96.webp")} alt="" width={44} height={44} className="rounded-full ring-1 ring-gold/40" />
             <div>
               <p className="font-display text-gilded text-lg tracking-[0.18em]">EDEN&rsquo;S ECHO</p>
               <p className="eyebrow">A trilogy by {siteConfig.author}</p>

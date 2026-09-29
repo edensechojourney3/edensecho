@@ -23,7 +23,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 md:px-8">
         <Link href="/" className="group flex items-center gap-3" aria-label="Eden's Echo home">
           <Image
-            src={asset("/brand/emblem.webp")}
+            src={asset("/brand/emblem-96.webp")}
             alt=""
             width={36}
             height={36}

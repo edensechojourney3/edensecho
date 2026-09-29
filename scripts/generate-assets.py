@@ -1,4 +1,4 @@
-"""Regenerate cover crops, the tree emblem, favicons and Open Graph images.
+"""Regenerate cover crops and Open Graph images. The emblem and icons come from scripts/generate-icons.py.
 
 Usage:
     pip install pillow
@@ -128,16 +128,6 @@ def main() -> None:
         fronts.append(front)
         (PUBLIC / "covers").mkdir(parents=True, exist_ok=True)
         front.save(PUBLIC / "covers" / f"{slug}.webp", quality=90, method=6)
-
-    # Tree-of-life emblem from the Book One spine.
-    wrap_img = Image.open(src / "cover-book-1.png").convert("RGB")
-    w, h = wrap_img.size
-    cx, size = int(w * 0.5), int(h * 0.104)
-    emblem = wrap_img.crop((cx - size // 2, 12, cx + size // 2, 12 + size))
-    (PUBLIC / "brand").mkdir(parents=True, exist_ok=True)
-    emblem.resize((256, 256), Image.LANCZOS).save(PUBLIC / "brand" / "emblem.webp", quality=92)
-    emblem.resize((180, 180), Image.LANCZOS).save(ROOT / "src" / "app" / "apple-icon.png")
-    emblem.resize((192, 192), Image.LANCZOS).save(ROOT / "src" / "app" / "icon.png")
 
     og = PUBLIC / "og"
     og_image(font_dir, fronts, "The Eden's Echo Trilogy", "Eden's Echo",

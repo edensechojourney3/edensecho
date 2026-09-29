@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cinzel, Cormorant_Garamond, Inter } from "next/font/google";
 
+import { asset } from "@/config/deployment";
 import { siteConfig } from "@/config/site";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -34,6 +35,15 @@ export const metadata: Metadata = {
     "The Mechanical Apocalypse",
     "The Awakening of the Ancient Enemy",
   ],
+  // Declared here rather than as app/ icon files because Next skips favicon.ico under a basePath.
+  icons: {
+    icon: [
+      { url: asset("/favicon.ico"), sizes: "48x48" },
+      { url: asset("/icons/favicon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: asset("/icons/favicon-192.png"), sizes: "192x192", type: "image/png" },
+    ],
+    apple: { url: asset("/icons/apple-touch-icon.png"), sizes: "180x180" },
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

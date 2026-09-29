@@ -44,7 +44,7 @@ export default function AuthorPage() {
             <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,oklch(0.8_0.1_80/25%),transparent_70%)]" />
             <Image
               src={asset("/brand/emblem.webp")}
-              alt="The tree-of-life emblem from the Eden's Echo covers"
+              alt="The Eden's Echo emblem: a tree of life split green and gold around a strand of DNA"
               fill
               sizes="280px"
               className="rounded-full object-cover ring-1 ring-gold/40"
