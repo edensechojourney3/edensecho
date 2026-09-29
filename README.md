@@ -164,9 +164,12 @@ This writes `public/brand/emblem.webp` (448px) and `emblem-96.webp`, `public/fav
 Cover crops and Open Graph images are generated from the full-wrap cover files:
 
 ```bash
-# Cinzel.ttf and Cormorant.ttf from Google Fonts in <font-dir>
+# Cinzel.ttf and Cormorant.ttf (the variable fonts from github.com/google/fonts, ofl/cinzel and ofl/cormorant) in <font-dir>
 python3 scripts/generate-assets.py <folder-with-cover-book-1/2/3.png> <font-dir>
 ```
+
+The Open Graph footer reads "EDNER EMMANUEL". Once the site URL (see "Site URL and base path") is a custom domain,
+the domain is appended, so re-run this script after switching domains.
 
 ## Notes
 

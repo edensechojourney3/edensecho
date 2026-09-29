@@ -12,10 +12,13 @@ The front panel sits in the right ~43% of each wrap; FRONT_START is the x ratio
 where the spine ends.
 """
 
+import os
+import re
 import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from urllib.parse import urlparse
 
 FRONT_START = 0.566
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,6 +34,23 @@ NAVY = (6, 10, 22)
 GOLD = (222, 188, 120)
 GOLD_DIM = (150, 120, 70)
 PARCHMENT = (236, 226, 204)
+
+
+def site_url() -> str:
+    """Same source as src/config/deployment.ts: NEXT_PUBLIC_SITE_URL, else its DEFAULT_SITE_URL."""
+    if os.environ.get("NEXT_PUBLIC_SITE_URL"):
+        return os.environ["NEXT_PUBLIC_SITE_URL"]
+    config = (ROOT / "src" / "config" / "deployment.ts").read_text()
+    return re.search(r'DEFAULT_SITE_URL = "([^"]+)"', config).group(1)
+
+
+def footer_text() -> str:
+    """Author name, plus the domain once the site is on a custom one (a github.io address is too long to show)."""
+    host = urlparse(site_url()).hostname or ""
+    host = host.removeprefix("www.")
+    if not host or host.endswith(".github.io"):
+        return "EDNER EMMANUEL"
+    return f"EDNER EMMANUEL  ·  {host.upper()}"
 
 
 def font(font_dir: Path, name: str, size: int, weight: int) -> ImageFont.FreeTypeFont:
@@ -113,7 +133,7 @@ def og_image(font_dir: Path, covers: list[Image.Image], eyebrow: str, title: str
     for line in wrap(sub, f_sub, text_w, d):
         d.text((x, y), line, font=f_sub, fill=PARCHMENT)
         y += 40
-    d.text((x, h - 96), "EDNER EMMANUEL  ·  EDENSECHO.COM", font=f_eyebrow, fill=GOLD_DIM)
+    d.text((x, h - 96), footer_text(), font=f_eyebrow, fill=GOLD_DIM)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, optimize=True)
 
