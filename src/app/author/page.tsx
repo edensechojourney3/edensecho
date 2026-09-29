@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
+import { asset } from "@/config/deployment";
 import { siteConfig } from "@/config/site";
 import { premise } from "@/content/books";
 import { CornerFrame, SectionHeading } from "@/components/ornaments";
@@ -42,7 +43,7 @@ export default function AuthorPage() {
           <div className="relative mx-auto aspect-square w-56 md:w-full">
             <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,oklch(0.8_0.1_80/25%),transparent_70%)]" />
             <Image
-              src="/brand/emblem.webp"
+              src={asset("/brand/emblem.webp")}
               alt="The tree-of-life emblem from the Eden's Echo covers"
               fill
               sizes="280px"

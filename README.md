@@ -1,4 +1,4 @@
-# Eden's Echo — edensecho.com
+# Eden's Echo
 
 The official website for **Eden's Echo**, the mythic science fiction trilogy by **Edner Emmanuel**:
 
@@ -7,7 +7,8 @@ The official website for **Eden's Echo**, the mythic science fiction trilogy by 
 3. *The Awakening of the Ancient Enemy*
 
 Built with Next.js (App Router, static export), TypeScript, Tailwind CSS and shadcn/ui. The site is plain HTML/CSS/JS
-with no server, so it's hosted free on GitHub Pages at `https://edensecho.com`.
+with no server, so it's hosted free on GitHub Pages at
+**<https://edensechojourney3.github.io/edensecho/>**.
 
 ## What's on the site
 
@@ -30,7 +31,7 @@ Requirements: Node.js 20+ and pnpm (`corepack enable` installs pnpm).
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:4317
+pnpm dev          # http://localhost:4317/edensecho/
 pnpm build        # static site written to ./out
 npx serve out     # preview the production build
 ```
@@ -41,6 +42,7 @@ npx serve out     # preview the production build
 | --- | --- |
 | **Buy links, prices, ISBNs, formats** | `src/config/purchase.ts` |
 | Contact email, form endpoints, social links | `src/config/site.ts` |
+| Site URL / base path (hosting location) | `src/config/deployment.ts` |
 | Book copy (blurbs, excerpts, details, chapters) | `src/content/books.ts` |
 | Glossary, lineages, timeline | `src/content/world.ts` |
 | Characters | `src/content/characters.ts` |
@@ -86,37 +88,41 @@ Forms run entirely in the browser. Configure them in `src/config/site.ts`, or wi
 | `NEXT_PUBLIC_CONTACT_ENDPOINT` | `https://formspree.io/f/abcdwxyz` (free [Formspree](https://formspree.io) form) |
 | `NEXT_PUBLIC_NEWSLETTER_PROVIDER` | `buttondown` (default) or `formspree` |
 | `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` | `https://buttondown.com/api/emails/embed-subscribe/<username>` |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | `hello@edensecho.com` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | `hello@yourdomain.com` |
 
 Fallbacks when an endpoint is empty: if a contact email is set, the form opens the reader's email app with the
 message pre-filled (mailto). If neither is set, the form shows a "coming soon" state. **Right now nothing is set,
 so both forms show "coming soon."**
 
-## Deploy: GitHub Pages + edensecho.com
+## Deploy: GitHub Pages
 
 The workflow in `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push to
-`main`. `public/CNAME` already contains `edensecho.com`.
+`main` (you can also run it by hand from the **Actions** tab). The repo is
+[`edensechojourney3/edensecho`](https://github.com/edensechojourney3/edensecho) and Pages is set to
+**Source: GitHub Actions**.
 
-> **The domain `edensecho.com` still needs to be purchased** (any registrar: Cloudflare, Namecheap, Porkbun,
-> Google/Squarespace Domains…). Do that first.
+### Site URL and base path
 
-1. **Create the repository** `edensechojourney3/edensecho` on GitHub and push this code to its `main` branch:
+Where the site lives is controlled by one value, the **site URL**. It defaults to
+`https://edensechojourney3.github.io/edensecho` in `src/config/deployment.ts`, and can be overridden with the
+`NEXT_PUBLIC_SITE_URL` environment variable. Everything else is derived from it:
 
-   ```bash
-   git remote add github https://github.com/edensechojourney3/edensecho.git
-   git push -u github main
-   ```
+- the Next.js `basePath` (the URL's path, `/edensecho` today, empty on a custom domain), which prefixes every
+  page link, script, stylesheet, font and image;
+- canonical URLs, Open Graph/Twitter URLs, the sitemap, robots.txt and schema.org data.
 
-2. **Turn on Pages.** In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-   The "Deploy to GitHub Pages" workflow runs on the next push (or run it from the **Actions** tab). Until DNS is
-   set up the site is served at `https://edensechojourney3.github.io/edensecho/` — styles and links will look broken
-   there because the site is built for the root of `edensecho.com`. That's expected; it resolves once the domain is
-   connected.
+When adding a new image from `public/` to `next/image`, wrap its path in `asset("/…")` from
+`@/config/deployment`. Plain string `src` values don't get the base path automatically. `next/link` hrefs do,
+so write them as usual (`/books/`).
 
-3. **Verify the domain (recommended).** GitHub → your profile **Settings → Pages → Add a domain** →
-   `edensecho.com`. Add the TXT record GitHub shows you at your registrar. This prevents anyone else from
-   claiming the domain on GitHub.
+### Switching to a custom domain later
 
+1. **Buy the domain** at any registrar. (`edensecho.com` is currently owned by someone else.)
+2. **Point the build at it.** Set the Actions variable `NEXT_PUBLIC_SITE_URL` to e.g. `https://yourdomain.com`
+   (repo **Settings → Secrets and variables → Actions → Variables**). That's the single change; the base path
+   becomes empty automatically. Alternatively, change `DEFAULT_SITE_URL` in `src/config/deployment.ts`.
+3. **Verify the domain (recommended).** Your GitHub profile **Settings → Pages → Add a domain**, then add the TXT
+   record GitHub shows at your registrar. This stops anyone else from claiming the domain on GitHub.
 4. **Add DNS records at your registrar:**
 
    | Type | Host / Name | Value |
@@ -125,17 +131,20 @@ The workflow in `.github/workflows/deploy.yml` builds the site and publishes it 
    | A | `@` | `185.199.109.153` |
    | A | `@` | `185.199.110.153` |
    | A | `@` | `185.199.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153` |
+   | AAAA | `@` | `2606:50c0:8001::153` |
+   | AAAA | `@` | `2606:50c0:8002::153` |
+   | AAAA | `@` | `2606:50c0:8003::153` |
    | CNAME | `www` | `edensechojourney3.github.io` |
 
-   Optional IPv6 (AAAA on `@`): `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`,
-   `2606:50c0:8003::153`. If you use Cloudflare, set these records to **DNS only** (grey cloud).
+   On Cloudflare, set these to **DNS only** (grey cloud).
+5. **Set the custom domain** in repo **Settings → Pages → Custom domain** and save. The Actions deploy doesn't
+   need a `public/CNAME` file. Then re-run the deploy workflow (or push) so the build uses the new URL.
+   `https://edensechojourney3.github.io/edensecho/` will then redirect to the domain.
+6. **Enforce HTTPS** once the certificate is issued (the checkbox becomes clickable).
 
-5. **Set the custom domain.** Repo **Settings → Pages → Custom domain** → `edensecho.com` → Save. GitHub runs a
-   DNS check; propagation can take from minutes to a day. `www.edensecho.com` automatically redirects to the apex.
-
-6. **Enforce HTTPS.** Once the certificate is issued (the checkbox becomes clickable), tick **Enforce HTTPS**.
-
-After that, every push to `main` redeploys `https://edensecho.com`.
+Do step 2 and step 5 together. If the base path is empty while the site is still on the `github.io/edensecho/`
+subpath, or the reverse, styles and images won't load.
 
 ## Regenerating images
 

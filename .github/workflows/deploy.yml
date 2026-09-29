@@ -35,6 +35,8 @@ jobs:
         run: pnpm build
         env:
           # Optional: set these under Settings → Secrets and variables → Actions → Variables.
+          # Where the site is served from; empty uses the default in src/config/deployment.ts.
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
           NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.NEXT_PUBLIC_CONTACT_ENDPOINT }}
           NEXT_PUBLIC_NEWSLETTER_PROVIDER: ${{ vars.NEXT_PUBLIC_NEWSLETTER_PROVIDER }}

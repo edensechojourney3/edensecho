@@ -4,7 +4,7 @@
  *
  * - Paste a URL into any empty "" to switch that button from "Coming soon" to live.
  * - Leave a URL empty and readers see "Coming soon" with a "Notify me" sign-up.
- * - `direct` is for selling from edensecho.com yourself. A Stripe Payment Link
+ * - `direct` is for selling from the site yourself. A Stripe Payment Link
  *   (https://buy.stripe.com/...) works as-is on a static site; paste it into `url`.
  *   `stripePriceId` is reserved for a future embedded Stripe Checkout and is
  *   ignored until that integration exists (see src/lib/checkout.ts).

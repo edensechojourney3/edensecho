@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { asset } from "@/config/deployment";
 import type { Book } from "@/content/books";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +30,7 @@ export function BookCover({
       )}
     >
       <Image
-        src={book.cover}
+        src={asset(book.cover)}
         alt={`Cover of Eden's Echo, ${book.label}: ${book.title}, by Edner Emmanuel`}
         fill
         priority={priority}

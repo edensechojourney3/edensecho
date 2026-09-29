@@ -8,12 +8,14 @@
  * `NEXT_PUBLIC_*` environment variables override the values below at build time.
  */
 
+import { siteUrl } from "./deployment";
+
 export type NewsletterProvider = "buttondown" | "formspree";
 
 export const siteConfig = {
   name: "Eden's Echo",
   author: "Edner Emmanuel",
-  url: "https://edensecho.com",
+  url: siteUrl,
   description:
     "Eden's Echo is a mythic science fiction trilogy by Edner Emmanuel. Four kinds of human being came out of one garden. Nine thousand years later, one act of compassion reopens the door.",
   tagline: "Humanity was never destroyed. It was divided.",

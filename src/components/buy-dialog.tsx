@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ShoppingBagIcon } from "lucide-react";
 
+import { asset } from "@/config/deployment";
 import type { Book } from "@/content/books";
 import { isOnSale } from "@/lib/checkout";
 import {
@@ -44,7 +45,7 @@ export function BuyDialog({
       <DialogContent className="max-h-[90dvh] overflow-y-auto border-gold/25 bg-abyss sm:max-w-2xl">
         <DialogHeader className="flex-row items-center gap-4 text-left">
           <Image
-            src={book.cover}
+            src={asset(book.cover)}
             alt=""
             width={56}
             height={78}
