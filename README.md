@@ -7,8 +7,7 @@ The official website for **Eden's Echo**, the mythic science fiction trilogy by 
 3. *The Awakening of the Ancient Enemy*
 
 Built with Next.js (App Router, static export), TypeScript, Tailwind CSS and shadcn/ui. The site is plain HTML/CSS/JS
-with no server, so it's hosted free on GitHub Pages at
-**<https://edensechojourney3.github.io/edensecho/>**.
+with no server, so it's hosted free on GitHub Pages at **<https://edensechosaga.com>**.
 
 ## What's on the site
 
@@ -31,7 +30,7 @@ Requirements: Node.js 20+ and pnpm (`corepack enable` installs pnpm).
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:4317/edensecho/
+pnpm dev          # http://localhost:4317
 pnpm build        # static site written to ./out
 npx serve out     # preview the production build
 ```
@@ -103,48 +102,53 @@ The workflow in `.github/workflows/deploy.yml` builds the site and publishes it 
 
 ### Site URL and base path
 
-Where the site lives is controlled by one value, the **site URL**. It defaults to
-`https://edensechojourney3.github.io/edensecho` in `src/config/deployment.ts`, and can be overridden with the
-`NEXT_PUBLIC_SITE_URL` environment variable. Everything else is derived from it:
+Where the site lives is controlled by one value, the **site URL**: `https://edensechosaga.com`. It's set as the
+repo Actions variable `NEXT_PUBLIC_SITE_URL` (**Settings → Secrets and variables → Actions → Variables**), and
+the same value is the fallback `DEFAULT_SITE_URL` in `src/config/deployment.ts` for local builds. Everything else
+is derived from it:
 
-- the Next.js `basePath` (the URL's path, `/edensecho` today, empty on a custom domain), which prefixes every
-  page link, script, stylesheet, font and image;
-- canonical URLs, Open Graph/Twitter URLs, the sitemap, robots.txt and schema.org data.
+- the Next.js `basePath` (the URL's path, empty on a domain root, e.g. `/edensecho` on a
+  `github.io/edensecho/` project site), which prefixes every page link, script, stylesheet, font and image;
+- canonical URLs, Open Graph/Twitter URLs, the sitemap, robots.txt and schema.org data;
+- the footer of the Open Graph images (re-run `scripts/generate-assets.py` after changing the URL).
 
 When adding a new image from `public/` to `next/image`, wrap its path in `asset("/…")` from
 `@/config/deployment`. Plain string `src` values don't get the base path automatically. `next/link` hrefs do,
 so write them as usual (`/books/`).
 
-### Switching to a custom domain later
+### Custom domain: edensechosaga.com
 
-1. **Buy the domain** at any registrar. (`edensecho.com` is currently owned by someone else.)
-2. **Point the build at it.** Set the Actions variable `NEXT_PUBLIC_SITE_URL` to e.g. `https://yourdomain.com`
-   (repo **Settings → Secrets and variables → Actions → Variables**). That's the single change; the base path
-   becomes empty automatically. Alternatively, change `DEFAULT_SITE_URL` in `src/config/deployment.ts`.
-3. **Verify the domain (recommended).** Your GitHub profile **Settings → Pages → Add a domain**, then add the TXT
-   record GitHub shows at your registrar. This stops anyone else from claiming the domain on GitHub.
-4. **Add DNS records at your registrar:**
+The domain is registered at Porkbun. `public/CNAME` contains `edensechosaga.com`, and the repo's
+**Settings → Pages → Custom domain** is set to the same value.
+`https://edensechojourney3.github.io/edensecho/` redirects there.
 
-   | Type | Host / Name | Value |
-   | --- | --- | --- |
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
-   | AAAA | `@` | `2606:50c0:8000::153` |
-   | AAAA | `@` | `2606:50c0:8001::153` |
-   | AAAA | `@` | `2606:50c0:8002::153` |
-   | AAAA | `@` | `2606:50c0:8003::153` |
-   | CNAME | `www` | `edensechojourney3.github.io` |
+DNS records at Porkbun (delete Porkbun's default parking `ALIAS`/`CNAME` records first):
 
-   On Cloudflare, set these to **DNS only** (grey cloud).
-5. **Set the custom domain** in repo **Settings → Pages → Custom domain** and save. The Actions deploy doesn't
-   need a `public/CNAME` file. Then re-run the deploy workflow (or push) so the build uses the new URL.
-   `https://edensechojourney3.github.io/edensecho/` will then redirect to the domain.
-6. **Enforce HTTPS** once the certificate is issued (the checkbox becomes clickable).
+| Type | Host / Name | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153` |
+| AAAA | `@` | `2606:50c0:8001::153` |
+| AAAA | `@` | `2606:50c0:8002::153` |
+| AAAA | `@` | `2606:50c0:8003::153` |
+| CNAME | `www` | `edensechojourney3.github.io` |
 
-Do step 2 and step 5 together. If the base path is empty while the site is still on the `github.io/edensecho/`
-subpath, or the reverse, styles and images won't load.
+Also recommended: verify the domain under your GitHub profile **Settings → Pages → Add a domain**, and add the
+`_github-pages-challenge-edensechojourney3` TXT record it shows. This stops anyone else from claiming the domain on
+GitHub. Once GitHub has issued the certificate, **Enforce HTTPS** should stay ticked.
+
+### Moving to a different domain
+
+1. Set `NEXT_PUBLIC_SITE_URL` (and `DEFAULT_SITE_URL`) to the new URL, update `public/CNAME`, and re-run
+   `scripts/generate-assets.py` for the Open Graph footer.
+2. Point the new domain's DNS at GitHub with the records above, and change the Pages custom domain.
+3. Push to `main` (or re-run the deploy workflow).
+
+Change the site URL and the Pages domain together. If the base path doesn't match where the site is served,
+styles and images won't load.
 
 ## Regenerating images
 

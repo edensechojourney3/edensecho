@@ -3,12 +3,12 @@
  * moving hosts: set `NEXT_PUBLIC_SITE_URL` (or edit the default below) and the
  * base path, canonical URLs, Open Graph URLs and sitemap all follow.
  *
+ *   Custom domain:             https://edensechosaga.com
  *   GitHub Pages project site: https://edensechojourney3.github.io/edensecho
- *   Custom domain:             https://example.com
  *
  * Imported by next.config.ts, so keep it free of `@/` aliases.
  */
-const DEFAULT_SITE_URL = "https://edensechojourney3.github.io/edensecho";
+const DEFAULT_SITE_URL = "https://edensechosaga.com";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, "");
 
