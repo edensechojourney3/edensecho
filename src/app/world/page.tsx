@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const metadata = pageMetadata({
   title: "World & Glossary",
   description:
-    "The world of Eden's Echo: the four lineages (Immortals, Eternals, Primals, Medians), the Royal line, EDEN, the Cherubim, and the places and things of the trilogy. Spoiler-aware glossary.",
+    "The world of Eden's Echo: the four lineages (Immortals, Eternals, Primals, Medians), the Royal line, EDEN, and the places and things of Book One. A spoiler-free glossary.",
   path: "/world/",
   image: "/og/world.png",
 });
@@ -73,8 +73,8 @@ export default function WorldPage() {
 
       <section id="glossary" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 md:px-8 md:py-24">
         <SectionHeading eyebrow="Glossary" title="Terms of the world">
-          Like the glossaries printed in each volume, this one only shows what you have reached. Choose how far
-          you&rsquo;ve read.
+          Every term from Book One, The Division of Humanity, and nothing beyond it, so the glossary is safe to
+          read before you start.
         </SectionHeading>
         <div className="mt-12">
           <GlossaryExplorer />
