@@ -83,7 +83,7 @@ export default function HomePage() {
                 href={`/books/${book.slug}/`}
                 aria-label={`${book.label}: ${book.title}`}
                 className={cn(
-                  "absolute w-[42%] transition duration-500 hover:z-30 hover:-translate-y-3",
+                  "absolute w-[42%] transform-gpu transition duration-500 will-change-transform hover:z-30 hover:-translate-y-3",
                   i === 0 && "z-10 -translate-x-[62%] -rotate-6",
                   i === 1 && "z-20 -translate-y-6",
                   i === 2 && "z-10 translate-x-[62%] rotate-6"

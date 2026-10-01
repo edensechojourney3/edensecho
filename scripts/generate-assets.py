@@ -9,7 +9,8 @@ Usage:
 Cormorant.ttf (variable fonts from Google Fonts).
 
 The front panel sits in the right ~43% of each wrap; FRONT_START is the x ratio
-where the spine ends.
+where the spine ends. Fronts are Lanczos-scaled to TARGET_FRONT_WIDTH with a light
+unsharp mask so the rotated hero covers stay sharp on retina displays.
 """
 
 import os
@@ -21,6 +22,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from urllib.parse import urlparse
 
 FRONT_START = 0.566
+# Hero shows covers at ~240 CSS px (rotated); book pages at ~400. Target ~2x the
+# largest display so retina screens get a crisp source, with headroom for rotation.
+TARGET_FRONT_WIDTH = 1000
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 
@@ -138,16 +142,27 @@ def og_image(font_dir: Path, covers: list[Image.Image], eyebrow: str, title: str
     img.save(out, optimize=True)
 
 
+def front_panel(wrap_img: Image.Image) -> Image.Image:
+    """Crop the front cover from a full wrap, then scale to retina display size."""
+    w, h = wrap_img.size
+    front = wrap_img.crop((int(w * FRONT_START), 0, w, h))
+    if front.width < TARGET_FRONT_WIDTH:
+        new_h = max(1, round(front.height * TARGET_FRONT_WIDTH / front.width))
+        front = front.resize((TARGET_FRONT_WIDTH, new_h), Image.LANCZOS)
+        # Light unsharp mask: restores edge clarity after Lanczos without halos.
+        front = front.filter(ImageFilter.UnsharpMask(radius=1.2, percent=70, threshold=2))
+    return front
+
+
 def main() -> None:
     src, font_dir = Path(sys.argv[1]), Path(sys.argv[2])
     fronts = []
     for i, (slug, _, _) in enumerate(BOOKS, start=1):
         wrap_img = Image.open(src / f"cover-book-{i}.png").convert("RGB")
-        w, h = wrap_img.size
-        front = wrap_img.crop((int(w * FRONT_START), 0, w, h))
+        front = front_panel(wrap_img)
         fronts.append(front)
         (PUBLIC / "covers").mkdir(parents=True, exist_ok=True)
-        front.save(PUBLIC / "covers" / f"{slug}.webp", quality=90, method=6)
+        front.save(PUBLIC / "covers" / f"{slug}.webp", quality=95, method=6)
 
     og = PUBLIC / "og"
     og_image(font_dir, fronts, "The Eden's Echo Trilogy", "Eden's Echo",

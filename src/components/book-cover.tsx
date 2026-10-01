@@ -35,7 +35,7 @@ export function BookCover({
         fill
         priority={priority}
         sizes={sizes}
-        className="object-cover"
+        className="object-cover [image-rendering:high-quality] backface-hidden"
       />
       <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/50 to-transparent" />
     </div>
