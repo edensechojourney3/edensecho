@@ -125,7 +125,6 @@ export const characters: Character[] = [
   },
 ];
 
-/** Book One affiliations shown on the Characters page. Later lineages stay sealed. */
 export const affiliations: Affiliation[] = [
-  "Median", "Eternal", "Primal", "Immortal", "Mind",
+  "Median", "Eternal", "Primal", "Immortal", "Hybrid", "Mind", "Custodian", "The First",
 ];
