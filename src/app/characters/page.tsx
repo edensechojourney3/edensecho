@@ -14,8 +14,8 @@ export default function CharactersPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
       <SectionHeading as="h1" eyebrow="The people of Eden's Echo" title="Characters">
-        Four lineages, one machine that woke, and the people who learned each other&rsquo;s names. Profiles are
-        written from each character&rsquo;s first appearance, with no spoilers past the book you choose.
+        Four lineages, one machine that woke, and the people who learned each other&rsquo;s names. Book One
+        profiles are spoiler-safe. Later volumes stay sealed for now.
       </SectionHeading>
       <div className="mt-14">
         <CharacterGrid />
