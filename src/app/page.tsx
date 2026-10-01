@@ -114,7 +114,7 @@ export default function HomePage() {
 
       <section id="trilogy" className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28">
         <SectionHeading eyebrow="The trilogy" title="Three books. One door.">
-          Read in order. Each volume opens where the last one closed—and each asks what it costs to be good with
+          Read in order. Each volume opens where the last one closed, and each asks what it costs to be good with
           no one watching.
         </SectionHeading>
         <div className="mt-14 grid gap-10 md:grid-cols-3">

@@ -56,7 +56,7 @@ export function NewsletterForm({
           <p className="mt-1 font-serif text-base text-muted-foreground">
             {interestLabel
               ? `We'll write the moment ${interestLabel} is available.`
-              : "Release news and the occasional dispatch from the Reclaimed Territories—nothing more."}
+              : "Release news and the occasional dispatch from the Reclaimed Territories. Nothing more."}
           </p>
         </div>
       </div>

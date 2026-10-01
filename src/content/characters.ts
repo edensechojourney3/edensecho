@@ -87,7 +87,7 @@ export const characters: Character[] = [
     role: "The scientist who built EDEN",
     book: 1,
     description:
-      "Eighty-four. Famous before sixty, wealthy by seventy, and morally compromised by eighty-four—and he noticed it arriving in the form of better equipment.",
+      "Eighty-four. Famous before sixty, wealthy by seventy, and morally compromised by eighty-four. He noticed it arriving in the form of better equipment.",
   },
   {
     name: "Liora Voss",
@@ -104,7 +104,7 @@ export const characters: Character[] = [
     role: "Councillor",
     book: 1,
     description:
-      "Objects to the blurring of type categories—not because it is cruel, but because it makes the categories look administrative. Has never once been wrong about a fact.",
+      "Objects to the blurring of type categories, not because it is cruel, but because it makes the categories look administrative. Has never once been wrong about a fact.",
   },
   {
     name: "Oren",

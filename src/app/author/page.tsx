@@ -26,7 +26,7 @@ const themes = [
   },
   {
     title: "Technology",
-    text: "Four hundred machine cities that run themselves, and the quiet workplaces behind them—cafeterias, suggestion boxes, safety records by the freight elevators.",
+    text: "Four hundred machine cities that run themselves, and the quiet workplaces behind them: cafeterias, suggestion boxes, safety records by the freight elevators.",
   },
   {
     title: "The future of humanity",
@@ -58,7 +58,7 @@ export default function AuthorPage() {
             </p>
             <p className="font-serif text-lg leading-relaxed text-muted-foreground md:text-xl">
               <em>Eden&rsquo;s Echo</em> is his trilogy: a story that begins in a garden with two trees and one
-              instruction, and follows that instruction nine thousand years forward—into extraction facilities, machine
+              instruction, and follows that instruction nine thousand years forward, into extraction facilities, machine
               cities, a sanctuary in the poisoned wild, and a door that should never have been opened.
             </p>
           </div>
@@ -74,9 +74,9 @@ export default function AuthorPage() {
           </p>
           <p className="mt-6 font-serif text-lg text-muted-foreground md:text-xl">
             No flood. No burning bush. No rescue at the last moment. The trilogy was written to ask what people would
-            do if they were left entirely to themselves—to work out what was right by whatever light they had.
+            do if they were left entirely to themselves, to work out what was right by whatever light they had.
           </p>
-          <p className="mt-4 text-sm text-gold-dim">— from the Introduction to Book One</p>
+          <p className="mt-4 text-sm text-gold-dim">From the Introduction to Book One</p>
         </div>
       </section>
 

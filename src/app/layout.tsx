@@ -19,7 +19,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — A mythic science fiction trilogy by ${siteConfig.author}`,
+    default: `${siteConfig.name} | A mythic science fiction trilogy by ${siteConfig.author}`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — a trilogy by ${siteConfig.author}`,
+    title: `${siteConfig.name}: a trilogy by ${siteConfig.author}`,
     description: siteConfig.description,
     locale: siteConfig.locale,
     images: [{ url: "/og/home.png", width: 1200, height: 630, alt: "The three covers of the Eden's Echo trilogy" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — a trilogy by ${siteConfig.author}`,
+    title: `${siteConfig.name}: a trilogy by ${siteConfig.author}`,
     description: siteConfig.description,
     images: ["/og/home.png"],
   },

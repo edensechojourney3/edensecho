@@ -33,7 +33,7 @@ export default function WorldPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
         <SectionHeading eyebrow="Two trees" title="The Four Lineages">
           Some took from the Tree of Knowledge. Some from the Tree of Life. Some took from both. Some refused. The
-          first two took nothing—and what they remained is called Royal: not superior, not enhanced, merely
+          first two took nothing, and what they remained is called Royal. Not superior, not enhanced, merely
           unfragmented.
         </SectionHeading>
         <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -47,7 +47,7 @@ export default function WorldPage() {
           <h3 className="mt-2 font-display text-2xl tracking-wide text-gold-bright">Royal</h3>
           <p className="mx-auto mt-3 max-w-2xl font-serif text-lg text-parchment/85">
             The lines that retained every regulatory region intact. Nine thousand years after the division, being
-            unfragmented is the rarest condition on the planet—and worth more, by weight, than anything else in the
+            unfragmented is the rarest condition on the planet. It is worth more, by weight, than anything else in the
             world. Believed extinct.
           </p>
         </div>

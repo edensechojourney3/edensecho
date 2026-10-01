@@ -72,7 +72,7 @@ export function ContactForm() {
     if (mode === "mailto") {
       window.location.href = mailtoHref(
         `Eden's Echo: ${fields.topic}`,
-        `${fields.message}\n\n— ${fields.name} (${fields.email})`
+        `${fields.message}\n\nFrom ${fields.name} (${fields.email})`
       );
       setStatus("success");
       return;

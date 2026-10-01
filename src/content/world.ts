@@ -41,7 +41,7 @@ export const lineages: Lineage[] = [
     plural: "The Eternals",
     tree: "Took from the Tree of Life",
     summary:
-      "Extraordinary regenerative capacity, reduced cognitive plasticity. Their tissue is the only known material that temporarily restores Immortal fertility—which is why they are kept in “protected settlements.”",
+      "Extraordinary regenerative capacity, reduced cognitive plasticity. Their tissue is the only known material that temporarily restores Immortal fertility, which is why they are kept in “protected settlements.”",
     traits: ["Heal from almost anything", "Harvested on eleven-day cycles", "Officially under preservation"],
     tone: "verdant",
   },
@@ -74,7 +74,7 @@ export const glossary: GlossaryEntry[] = [
   { term: "Primal", category: "Lineages", book: 1, definition: "Took from neither tree. Unusual environmental tolerance and sensory range. Withdrew into the Reclaimed Territories." },
   { term: "Median", category: "Lineages", book: 1, definition: "Took from the Tree of Knowledge alone. Ninety-year lifespan and no enhancement of any kind. Of the four lines, they lost the least." },
   { term: "Royal", category: "Lineages", book: 1, definition: "Not a fifth type. The lines that retained every regulatory region intact. Not enhanced, not superior, merely unfragmented. Believed extinct." },
-  { term: "Hybrid", category: "Lineages", book: 2, definition: "Human consciousness sharing architecture with a digital substrate. Established as persons by a Median court ruling—over which three Immortal Houses withdrew from the Charter." },
+  { term: "Hybrid", category: "Lineages", book: 2, definition: "Human consciousness sharing architecture with a digital substrate. Established as persons by a Median court ruling. Three Immortal Houses withdrew from the Charter over it." },
   { term: "House Vex", category: "Lineages", book: 1, definition: "The ruling Immortal House, seated in the Central Spire and led for three thousand years by Lord Commander Aurelius Vex." },
   { term: "The Lineage of Sanctuary", category: "Lineages", book: 1, definition: "A hidden Median resistance line: seven cells across two hundred years. Observe. Preserve. Protect. Survive. And a fifth thing, which is not a rule: you learn the names." },
 

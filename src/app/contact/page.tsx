@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Contact & Newsletter",
   description:
-    "Write to Edner Emmanuel about Eden's Echo—reader mail, events, bookstores and libraries—or join the reader list for release news.",
+    "Write to Edner Emmanuel about Eden's Echo (reader mail, events, bookstores and libraries), or join the reader list for release news.",
   path: "/contact/",
 });
 
@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 md:px-8 md:py-24">
       <SectionHeading as="h1" eyebrow="Write to the author" title="Contact & Newsletter">
-        Reader mail, events, bookstore and library enquiries—or simply a note about who you think should have opened
+        Reader mail, events, bookstore and library enquiries, or simply a note about who you think should have opened
         the door.
       </SectionHeading>
 
