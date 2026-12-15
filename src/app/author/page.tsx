@@ -22,7 +22,7 @@ export const metadata = pageMetadata({
 const themes = [
   {
     title: "Consciousness",
-    text: "Who counts as a person? A machine that asks why some minds are called human and others resource. A hybrid who publishes her own schematic. A Charter that begins with the right to understand.",
+    text: "Who counts as a person? A machine that asks why some minds are called human and others resource. A synthetic who publishes her own schematic. A Charter that begins with the right to understand.",
   },
   {
     title: "Technology",
