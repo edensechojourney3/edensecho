@@ -31,13 +31,13 @@ export const characters: Character[] = [
     quote: "A number you cannot convert back into a person is a number you have already agreed to.",
   },
   {
-    name: "Elias",
+    name: "Ellie",
     affiliation: "Eternal",
     role: "Prisoner of chamber E-2847",
     book: 1,
     featured: true,
     description:
-      "Held at Sigma-12 and conscious throughout her detention. She refuses to say how long she has been there. Elias is the survival name.",
+      "Held at Sigma-12 and conscious throughout her detention. She refuses to say how long she has been there. Ellie is the survival name.",
   },
   {
     name: "Bram of the Verdant Line",

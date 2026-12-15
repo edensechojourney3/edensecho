@@ -6,7 +6,7 @@ import type { Character } from "./characters";
  */
 export const sealedCharacters: Character[] = [
   {
-    name: "Aria Venn",
+    name: "Areia Venn",
     affiliation: "Hybrid",
     role: "Median-born hybrid",
     book: 2,

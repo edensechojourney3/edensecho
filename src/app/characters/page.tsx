@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Characters",
   description:
-    "Meet the people of Eden's Echo: Maya Voss-Keda, Elias, Bram of the Verdant Line, Dominic and Aurelius Vex, Sora Keda, EDEN and more. Spoiler-safe profiles.",
+    "Meet the people of Eden's Echo: Maya Voss-Keda, Ellie, Bram of the Verdant Line, Dominic and Aurelius Vex, Sora Keda, EDEN and more. Spoiler-safe profiles.",
   path: "/characters/",
   image: "/og/characters.png",
 });
