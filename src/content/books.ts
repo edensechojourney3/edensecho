@@ -47,7 +47,7 @@ export const books: Book[] = [
       hook: "Humanity was never destroyed. It was divided.",
       blurb: [
         "Humanity was never destroyed. It was divided.",
-        "For three thousand years, four branches of humankind have lived apart: Medians, Eternals, Primals, and the ruling Immortals. When Maya Voss-Keda, a young technician from a hidden resistance lineage, risks everything to save a captive Eternal named Elias, she sets into motion a chain of events that could reunite a broken race… or end it forever.",
+        "For three thousand years, four branches of humankind have lived apart: Medians, Eternals, Primals, and the ruling Immortals. When Maya Voss-Keda, a young technician from a hidden resistance lineage, risks everything to save a captive Eternal named Ellie, she sets into motion a chain of events that could reunite a broken race… or end it forever.",
         "As ancient bloodlines awaken, alliances form across forbidden boundaries, and a new artificial intelligence called EDEN begins to stir, the old order starts to crack. What began as one act of compassion becomes a battle over identity, freedom, and the future of consciousness itself.",
         "In a world built on hierarchy, secrecy, and extraction, unity may be humanity's last hope.",
       ],
