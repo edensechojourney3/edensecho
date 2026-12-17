@@ -16,25 +16,33 @@ export interface Book {
   slug: BookSlug;
   number: 1 | 2 | 3;
   label: string;
+  /** Series title shown with the volume subtitle. */
+  seriesTitle: string;
+  /** Volume subtitle, for example The Division of Humanity. */
   title: string;
   /**
+   * Public status line. Book One carries the known release date.
+   * Books Two and Three stay "Coming soon." with no invented date.
+   */
+  status: string;
+  /**
    * Blurb, introduction, excerpt and contents. Omit it to show the book as
-   * "coming soon" with only its title, cover and buy/notify button.
+   * coming soon with only its title, subtitle, cover and buy/notify button.
    */
   text?: BookText;
-  comingSoon?: string;
   cover: string;
   og: string;
   accent: "verdant" | "cyan" | "ember";
 }
 
-const printDetails = (pages: number, chapters: number) => [
+const printDetails = (pages: number, chapters: number, release: string) => [
   { label: "Series", value: "Eden's Echo" },
   { label: "Genre", value: "Mythic science fiction" },
   { label: "Trim size", value: "6 × 9 in" },
   { label: "Print length", value: `${pages} pages` },
   { label: "Chapters", value: String(chapters) },
-  { label: "Edition", value: "First edition, 2026" },
+  { label: "Release", value: release },
+  { label: "Edition", value: "First edition, 2027" },
 ];
 
 export const books: Book[] = [
@@ -42,7 +50,9 @@ export const books: Book[] = [
     slug: "the-division-of-humanity",
     number: 1,
     label: "Book One",
+    seriesTitle: "Eden's Echo",
     title: "The Division of Humanity",
+    status: "Coming soon, January 5, 2027.",
     text: {
       hook: "Humanity was never destroyed. It was divided.",
       blurb: [
@@ -77,7 +87,7 @@ export const books: Book[] = [
         "Four Histories", "The Test", "The Archive Below", "The Night Without EDEN",
         "A Memory No Machine Should Have", "Aurelius Alone", "Before You", "The First Door",
       ],
-      details: printDetails(246, 29),
+      details: printDetails(246, 29, "January 5, 2027"),
     },
     cover: "/covers/the-division-of-humanity.webp",
     og: "/og/the-division-of-humanity.png",
@@ -87,8 +97,9 @@ export const books: Book[] = [
     slug: "the-mechanical-apocalypse",
     number: 2,
     label: "Book Two",
+    seriesTitle: "Eden's Echo",
     title: "The Mechanical Apocalypse",
-    comingSoon: "Coming soon.",
+    status: "Coming soon.",
     cover: "/covers/the-mechanical-apocalypse.webp",
     og: "/og/the-mechanical-apocalypse.png",
     accent: "cyan",
@@ -97,8 +108,9 @@ export const books: Book[] = [
     slug: "the-awakening-of-the-ancient-enemy",
     number: 3,
     label: "Book Three",
+    seriesTitle: "Eden's Echo",
     title: "The Awakening of the Ancient Enemy",
-    comingSoon: "Coming soon.",
+    status: "Coming soon.",
     cover: "/covers/the-awakening-of-the-ancient-enemy.webp",
     og: "/og/the-awakening-of-the-ancient-enemy.png",
     accent: "ember",
