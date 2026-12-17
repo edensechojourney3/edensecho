@@ -15,6 +15,9 @@ export type NewsletterProvider = "buttondown" | "formspree";
 export const siteConfig = {
   name: "Eden's Echo",
   author: "Edner Emmanuel",
+  /** Shown on the author page, in the footer, and in the author metadata. */
+  authorBio:
+    "Edner Emmanuel writes science fiction about consciousness, technology, and the future of humanity.",
   url: siteUrl,
   description:
     "Eden's Echo is a mythic science fiction trilogy by Edner Emmanuel. Four kinds of human being came out of one garden. Nine thousand years later, one act of compassion reopens the door.",

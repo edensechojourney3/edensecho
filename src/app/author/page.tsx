@@ -11,13 +11,23 @@ import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 
-export const metadata = pageMetadata({
-  title: `About ${siteConfig.author}`,
-  description: `${siteConfig.author} writes mythic science fiction exploring consciousness, technology, and the future of humanity. Author of the Eden's Echo trilogy.`,
-  path: "/author/",
-  image: "/og/author.png",
-  type: "profile",
-});
+export const metadata = {
+  ...pageMetadata({
+    title: `About ${siteConfig.author}`,
+    description: `${siteConfig.authorBio} Author of the Eden's Echo trilogy.`,
+    path: "/author/",
+    image: "/og/author.png",
+    type: "profile",
+  }),
+  keywords: [
+    "Eden's Echo",
+    "Edner Emmanuel",
+    "science fiction trilogy",
+    "The Division of Humanity",
+    "The Mechanical Apocalypse",
+    "The Awakening of the Ancient Enemy",
+  ],
+};
 
 const themes = [
   {
@@ -53,8 +63,7 @@ export default function AuthorPage() {
           <div className="flex flex-col gap-5">
             <SectionHeading as="h1" align="left" eyebrow="The author" title={siteConfig.author} />
             <p className="font-serif text-2xl leading-snug text-parchment md:text-3xl">
-              {siteConfig.author} writes mythic science fiction exploring consciousness, technology, and the future
-              of humanity.
+              {siteConfig.authorBio}
             </p>
             <p className="font-serif text-lg leading-relaxed text-muted-foreground md:text-xl">
               <em>Eden&rsquo;s Echo</em> is his trilogy: a story that begins in a garden with two trees and one
