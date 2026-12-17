@@ -19,7 +19,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | A mythic science fiction trilogy by ${siteConfig.author}`,
+    default: `${siteConfig.name} | A science fiction trilogy by ${siteConfig.author}`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "Eden's Echo",
     "Edner Emmanuel",
     "science fiction trilogy",
-    "mythic science fiction",
+    "science fiction",
     "The Division of Humanity",
     "The Mechanical Apocalypse",
     "The Awakening of the Ancient Enemy",

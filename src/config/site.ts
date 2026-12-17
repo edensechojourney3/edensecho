@@ -20,7 +20,7 @@ export const siteConfig = {
     "Edner Emmanuel writes science fiction about consciousness, technology, and the future of humanity.",
   url: siteUrl,
   description:
-    "Eden's Echo is a mythic science fiction trilogy by Edner Emmanuel. Four kinds of human being came out of one garden. Nine thousand years later, one act of compassion reopens the door.",
+    "Eden's Echo is a science fiction trilogy by Edner Emmanuel. Four kinds of human being came out of one garden. Nine thousand years later, one act of compassion reopens the door.",
   tagline: "Humanity was never destroyed. It was divided.",
   locale: "en_US",
 

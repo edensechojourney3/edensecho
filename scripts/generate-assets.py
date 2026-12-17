@@ -166,11 +166,11 @@ def main() -> None:
 
     og = PUBLIC / "og"
     og_image(font_dir, fronts, "The Eden's Echo Trilogy", "Eden's Echo",
-             "Four kinds of human being came out of one garden. Mythic science fiction by Edner Emmanuel.",
+             "Four kinds of human being came out of one garden. Science fiction by Edner Emmanuel.",
              og / "home.png")
     for (slug, label, title), front in zip(BOOKS, fronts):
         og_image(font_dir, [front], f"Eden's Echo · {label}", title,
-                 "Mythic science fiction by Edner Emmanuel.", og / f"{slug}.png")
+                 "Science fiction by Edner Emmanuel.", og / f"{slug}.png")
     og_image(font_dir, fronts, "Eden's Echo · The World", "World & Glossary",
              "The four lineages, EDEN, and the places between.", og / "world.png")
     og_image(font_dir, fronts, "Eden's Echo · The People", "Characters",

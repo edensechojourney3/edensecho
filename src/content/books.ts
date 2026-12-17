@@ -37,7 +37,7 @@ export interface Book {
 
 const printDetails = (pages: number, chapters: number, release: string) => [
   { label: "Series", value: "Eden's Echo" },
-  { label: "Genre", value: "Mythic science fiction" },
+  { label: "Genre", value: "Science fiction" },
   { label: "Trim size", value: "6 × 9 in" },
   { label: "Print length", value: `${pages} pages` },
   { label: "Chapters", value: String(chapters) },

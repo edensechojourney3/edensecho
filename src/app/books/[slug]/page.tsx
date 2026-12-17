@@ -84,7 +84,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
             <p className="font-display text-base tracking-[0.18em] text-parchment uppercase">{book.status}</p>
             {text ? (
               <>
-              <div className="prose-mythic max-w-2xl">
+              <div className="prose-echo max-w-2xl">
                 <p className="font-display !text-base tracking-[0.18em] !text-parchment uppercase">{text.blurb[0]}</p>
                 {text.blurb.slice(1).map((p) => (
                   <p key={p}>{p}</p>
@@ -135,7 +135,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
               </SectionHeading>
               <div className="relative mt-12 rounded-xl border border-gold/15 bg-card px-6 py-10 md:px-12">
                 <CornerFrame />
-                <div className="prose-mythic">
+                <div className="prose-echo">
                   {text.excerpt.paragraphs.map((p, i) =>
                     i === 0 ? (
                       <p key={i}>
