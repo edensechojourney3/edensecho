@@ -179,6 +179,8 @@ the domain is appended, so re-run this script after switching domains.
 
 - `next.config.ts` uses `output: "export"`, `trailingSlash: true` and unoptimized images. Don't add API routes,
   server actions, middleware or anything that needs a running server—GitHub Pages can't run them.
-- **Book Two is in "coming soon" mode.** In `src/content/books.ts` it has a `comingSoon` line and no `text`, so
-  its page, the home page and the books index show only its title, cover and buy/notify button. To publish its
-  blurb, introduction, excerpt and contents, add a `text: { ... }` block shaped like Books One and Three.
+- **Books Two and Three are in "coming soon" mode.** In `src/content/books.ts` they have a `status` line and no
+  `text`, so their pages, the home page and the books index show only title, subtitle, cover and buy/notify
+  button. To publish a blurb, introduction, excerpt and contents, add a `text: { ... }` block shaped like Book One.
+- **Book One** is listed as Coming soon, January 5, 2027, until that release date. Purchase URLs in
+  `src/config/purchase.ts` stay empty until retailer listings are ready.

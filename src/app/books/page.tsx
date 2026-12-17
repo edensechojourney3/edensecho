@@ -35,9 +35,11 @@ export default function BooksPage() {
             </Link>
             <div className="flex flex-col gap-4">
               <p className="eyebrow">{book.label}</p>
+              <p className="font-display text-sm tracking-[0.18em] text-parchment uppercase">{book.seriesTitle}</p>
               <h2 className="font-display text-gilded text-3xl tracking-wide md:text-4xl">
                 <Link href={`/books/${book.slug}/`}>{book.title}</Link>
               </h2>
+              <p className="font-display text-sm tracking-[0.2em] text-parchment uppercase">{book.status}</p>
               {book.text ? (
                 <>
                   <p className="font-display text-sm tracking-[0.2em] text-parchment uppercase">{book.text.blurb[0]}</p>
@@ -45,9 +47,7 @@ export default function BooksPage() {
                     {book.text.blurb[1]}
                   </p>
                 </>
-              ) : (
-                <p className="font-display text-sm tracking-[0.2em] text-parchment uppercase">{book.comingSoon}</p>
-              )}
+              ) : null}
               <div className="mt-2 flex flex-wrap gap-3">
                 <BuyDialog book={book} />
                 <Link

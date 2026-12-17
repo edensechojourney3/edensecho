@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: PageProps<"/books/[slug]">) {
   const book = getBook(slug);
   if (!book) return {};
   return pageMetadata({
-    title: `${book.title} (${book.label})`,
+    title: `${book.seriesTitle}: ${book.title} (${book.label})`,
     description: book.text
-      ? `${book.text.blurb[0]} ${book.text.blurb[1]}`.slice(0, 300)
-      : `Eden's Echo, ${book.label}: ${book.title}, by ${siteConfig.author}. ${book.comingSoon ?? ""}`.trim(),
+      ? `${book.status} ${book.text.blurb[0]} ${book.text.blurb[1]}`.slice(0, 300)
+      : `${book.seriesTitle}, ${book.label}: ${book.title}, by ${siteConfig.author}. ${book.status}`.trim(),
     path: `/books/${book.slug}/`,
     image: book.og,
     imageAlt: `Cover of Eden's Echo, ${book.label}: ${book.title}`,
@@ -44,12 +44,13 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Book",
-    name: `Eden's Echo: ${book.title}`,
+    name: `${book.seriesTitle}: ${book.title}`,
     author: { "@type": "Person", name: siteConfig.author },
     ...(text && {
       bookFormat: "https://schema.org/Paperback",
       numberOfPages: Number(text.details.find((d) => d.label === "Print length")?.value.split(" ")[0]),
       description: text.blurb.join(" "),
+      datePublished: "2027-01-05",
     }),
     image: `${siteConfig.url}${book.cover}`,
     url: `${siteConfig.url}/books/${book.slug}/`,
@@ -75,11 +76,12 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
               </Link>{" "}
               / <span className="text-parchment">{book.label}</span>
             </nav>
-            <p className="eyebrow">Eden&rsquo;s Echo · {book.label}</p>
+            <p className="eyebrow">{book.seriesTitle} · {book.label}</p>
             <h1 className="font-display text-gilded text-4xl leading-tight font-semibold tracking-wide text-balance md:text-6xl">
               {book.title}
             </h1>
             <Filigree className="-ml-2" />
+            <p className="font-display text-base tracking-[0.18em] text-parchment uppercase">{book.status}</p>
             {text ? (
               <>
               <div className="prose-mythic max-w-2xl">
@@ -107,12 +109,9 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
               </dl>
               </>
             ) : (
-              <>
-                <p className="font-display text-base tracking-[0.18em] text-parchment uppercase">{book.comingSoon}</p>
-                <div className="mt-2">
-                  <BuyDialog book={book} />
-                </div>
-              </>
+              <div className="mt-2">
+                <BuyDialog book={book} />
+              </div>
             )}
           </div>
         </div>
@@ -197,7 +196,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
             <ArrowLeftIcon className="size-5 text-gold transition group-hover:-translate-x-1" />
             <span>
               <span className="eyebrow block">Previous · {prev.label}</span>
-              <span className="font-display text-lg tracking-wide text-parchment">{prev.title}</span>
+              <span className="font-display text-lg tracking-wide text-parchment">{prev.seriesTitle}: {prev.title}</span>
             </span>
           </Link>
         ) : (
@@ -210,7 +209,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
           >
             <span>
               <span className="eyebrow block">Next · {next.label}</span>
-              <span className="font-display text-lg tracking-wide text-parchment">{next.title}</span>
+              <span className="font-display text-lg tracking-wide text-parchment">{next.seriesTitle}: {next.title}</span>
             </span>
             <ArrowRightIcon className="size-5 text-gold transition group-hover:translate-x-1" />
           </Link>

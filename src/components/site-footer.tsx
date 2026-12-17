@@ -51,7 +51,7 @@ export function SiteFooter() {
             {books.map((b) => (
               <li key={b.slug}>
                 <Link href={`/books/${b.slug}/`} className="text-parchment/80 hover:text-gold">
-                  <span className="text-gold-dim">{b.number}.</span> {b.title}
+                  <span className="text-gold-dim">{b.number}.</span> {b.seriesTitle}: {b.title}
                 </Link>
               </li>
             ))}

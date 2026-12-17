@@ -20,7 +20,7 @@ const bookJsonLd = {
   url: siteConfig.url,
   hasPart: books.map((b) => ({
     "@type": "Book",
-    name: `Eden's Echo: ${b.title}`,
+    name: `${b.seriesTitle}: ${b.title}`,
     position: b.number,
     url: `${siteConfig.url}/books/${b.slug}/`,
     image: `${siteConfig.url}${b.cover}`,
@@ -124,10 +124,11 @@ export default function HomePage() {
                 <BookCover book={book} sizes="(min-width: 768px) 300px, 80vw" />
               </Link>
               <p className="eyebrow mt-8">{book.label}</p>
+              <p className="mt-2 font-display text-sm tracking-[0.18em] text-parchment uppercase">{book.seriesTitle}</p>
               <h3 className="mt-2 md:min-h-[4rem] font-display text-2xl tracking-wide text-balance text-gold-bright">
                 <Link href={`/books/${book.slug}/`}>{book.title}</Link>
               </h3>
-              <p className="mt-3 mb-6 max-w-xs font-serif text-lg text-muted-foreground italic">{book.text?.hook ?? book.comingSoon}</p>
+              <p className="mt-3 mb-6 max-w-xs font-serif text-lg text-muted-foreground italic">{book.status}</p>
               <div className="mt-auto flex flex-wrap justify-center gap-3">
                 <Link
                   href={`/books/${book.slug}/`}
