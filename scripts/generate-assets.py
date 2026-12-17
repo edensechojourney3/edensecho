@@ -176,7 +176,7 @@ def main() -> None:
     og_image(font_dir, fronts, "Eden's Echo · The People", "Characters",
              "Maya Voss-Keda, Ellie, Bram, Dominic Vex, and the ones who learn the names.", og / "characters.png")
     og_image(font_dir, fronts, "Eden's Echo", "Edner Emmanuel",
-             "Writes mythic science fiction exploring consciousness, technology, and the future of humanity.",
+             "Writes science fiction about consciousness, technology, and the future of humanity.",
              og / "author.png")
 
 

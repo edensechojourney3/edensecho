@@ -29,8 +29,7 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="max-w-sm font-serif text-lg text-muted-foreground">
-            {siteConfig.author} writes mythic science fiction exploring consciousness, technology, and the future of
-            humanity.
+            {siteConfig.authorBio}
           </p>
           {socials.length > 0 && (
             <ul className="flex flex-wrap gap-4 text-sm">
