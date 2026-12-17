@@ -103,10 +103,10 @@
   .eyebrow {
     @apply font-display text-xs tracking-[0.3em] text-gold-dim uppercase;
   }
-  .prose-mythic p {
+  .prose-echo p {
     @apply font-serif text-lg leading-relaxed text-parchment/90 md:text-xl;
   }
-  .prose-mythic p + p {
+  .prose-echo p + p {
     @apply mt-4;
   }
   .gilded-frame {

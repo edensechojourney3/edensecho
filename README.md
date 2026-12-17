@@ -1,6 +1,6 @@
 # Eden's Echo
 
-The official website for **Eden's Echo**, the mythic science fiction trilogy by **Edner Emmanuel**:
+The official website for **Eden's Echo**, the science fiction trilogy by **Edner Emmanuel**:
 
 1. *The Division of Humanity*
 2. *The Mechanical Apocalypse*
