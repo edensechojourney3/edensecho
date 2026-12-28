@@ -6,14 +6,6 @@ import type { Character } from "./characters";
  */
 export const sealedCharacters: Character[] = [
   {
-    name: "Areia Venn",
-    affiliation: "Hybrid",
-    role: "Median-born hybrid",
-    book: 2,
-    description:
-      "Thirty-one. Integrated voluntarily against a degenerative condition. Published a two-hundred-and-six-page schematic of her own architecture to stop speculation. Refuses to be called a victim.",
-  },
-  {
     name: "Kell Aduba",
     affiliation: "Median",
     role: "The boy with the notebook",
