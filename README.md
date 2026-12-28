@@ -17,7 +17,7 @@ with no server, so it's hosted free on GitHub Pages at **<https://edensechosaga.
 | All books + where to buy | `/books/` |
 | One page per book: cover, back-cover copy, introduction, chapter-one excerpt, details, contents, buy panel | `/books/<slug>/` |
 | World & glossary (lineages, timeline, spoiler-aware searchable glossary) | `/world/` |
-| Characters (official portraits of the five leads, plus a spoiler-aware Book One cast) | `/characters/` |
+| Characters (official portraits of the five leads and the Book One supporting cast) | `/characters/` |
 | About the author | `/author/` |
 | Contact form + newsletter sign-up | `/contact/` |
 
