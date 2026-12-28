@@ -148,7 +148,7 @@ export default function HomePage() {
         <div className="starfield absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28">
           <SectionHeading eyebrow="The main characters" title="Five names. One broken world.">
-            Ellie, Maya, Bram, Dominic, and Areia. Official portraits of the trilogy&rsquo;s leads, with introductions
+            Maya, Bram, Ellie, Dominic, and Areia. Official portraits of the trilogy&rsquo;s leads, with introductions
             that stay with Book One.
           </SectionHeading>
           <div className="mt-14">

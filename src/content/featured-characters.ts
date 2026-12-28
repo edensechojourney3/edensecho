@@ -5,7 +5,7 @@
  */
 
 export interface FeaturedCharacter {
-  slug: "ellie" | "maya" | "bram" | "dominic" | "areia";
+  slug: "maya" | "bram" | "ellie" | "dominic" | "areia";
   name: string;
   title: string;
   affiliation: string;
@@ -14,15 +14,6 @@ export interface FeaturedCharacter {
 }
 
 export const featuredCharacters: FeaturedCharacter[] = [
-  {
-    slug: "ellie",
-    name: "Ellie",
-    title: "Lead protagonist · Eternal",
-    affiliation: "Eternal",
-    portrait: "/images/characters/ellie.jpg",
-    introduction:
-      "Ellie is the lead of Eden's Echo. An Eternal held at Facility Sigma-12, she stays conscious through her detention and will not say how long she has been there. The name she answers to is Ellie.",
-  },
   {
     slug: "maya",
     name: "Maya",
@@ -40,6 +31,15 @@ export const featuredCharacters: FeaturedCharacter[] = [
     portrait: "/images/characters/bram.jpg",
     introduction:
       "Bram is a battle-hardened soldier and protector from the Reclaimed Territories. He keeps a sanctuary in the wild and stands between the people he guards and the world that hunts them.",
+  },
+  {
+    slug: "ellie",
+    name: "Ellie",
+    title: "Lead protagonist · Eternal",
+    affiliation: "Eternal",
+    portrait: "/images/characters/ellie.jpg",
+    introduction:
+      "Ellie is the lead of Eden's Echo. An Eternal held at Facility Sigma-12, she stays conscious through her detention and will not say how long she has been there. The name she answers to is Ellie.",
   },
   {
     slug: "dominic",
