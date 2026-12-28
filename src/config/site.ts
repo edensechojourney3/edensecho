@@ -50,6 +50,10 @@ export const siteConfig = {
   },
 } as const;
 
+/** Official ownership line for the site footer and the Characters showcase. */
+export const copyrightNotice =
+  "© 2026 Edner Emmanuel. Eden's Echo™ and all characters are original creations of Edner Emmanuel.";
+
 export const navItems = [
   { href: "/books/", label: "The Books" },
   { href: "/world/", label: "World & Glossary" },

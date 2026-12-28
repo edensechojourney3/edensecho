@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { asset } from "@/config/deployment";
-import { navItems, siteConfig } from "@/config/site";
+import { copyrightNotice, navItems, siteConfig } from "@/config/site";
 import { books } from "@/content/books";
 import { Filigree } from "@/components/ornaments";
 
@@ -72,9 +72,7 @@ export function SiteFooter() {
       </div>
       <div className="flex flex-col items-center gap-3 border-t border-border/40 px-4 py-6 text-center text-xs text-muted-foreground">
         <Filigree className="w-40 opacity-60" />
-        <p>
-          © {new Date().getFullYear()} {siteConfig.author}. All rights reserved.
-        </p>
+        <p>{copyrightNotice}</p>
       </div>
     </footer>
   );

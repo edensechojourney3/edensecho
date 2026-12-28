@@ -3,9 +3,10 @@ import { ArrowRightIcon, BookOpenIcon } from "lucide-react";
 
 import { books, premise } from "@/content/books";
 import { lineages } from "@/content/world";
-import { siteConfig } from "@/config/site";
+import { copyrightNotice, siteConfig } from "@/config/site";
 import { BookCover } from "@/components/book-cover";
 import { BuyDialog } from "@/components/buy-dialog";
+import { FeaturedCharacters } from "@/components/featured-characters";
 import { CornerFrame, DnaHelix, Filigree, SectionHeading } from "@/components/ornaments";
 import { LineageCard } from "@/components/lineage-card";
 import { NewsletterForm } from "@/components/newsletter-form";
@@ -140,6 +141,28 @@ export default function HomePage() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section id="characters" className="relative overflow-hidden border-y border-border/50 bg-abyss/60">
+        <div className="starfield absolute inset-0 opacity-40" aria-hidden="true" />
+        <div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28">
+          <SectionHeading eyebrow="The main characters" title="Five names. One broken world.">
+            Ellie, Maya, Bram, Dominic, and Areia. Official portraits of the trilogy&rsquo;s leads, with introductions
+            that stay with Book One.
+          </SectionHeading>
+          <div className="mt-14">
+            <FeaturedCharacters />
+          </div>
+          <p className="mt-8 text-center text-sm text-muted-foreground">{copyrightNotice}</p>
+          <div className="mt-8 text-center">
+            <Link
+              href="/characters/"
+              className={cn(buttonVariants({ variant: "ghost" }), "h-11 font-display tracking-[0.15em] text-gold uppercase")}
+            >
+              Meet the characters <ArrowRightIcon />
+            </Link>
+          </div>
         </div>
       </section>
 

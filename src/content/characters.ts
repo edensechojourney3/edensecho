@@ -6,7 +6,8 @@ export type Affiliation =
   | "Hybrid"
   | "Mind"
   | "Custodian"
-  | "The First";
+  | "The First"
+  | "Synthetic";
 
 export interface Character {
   name: string;
@@ -16,46 +17,68 @@ export interface Character {
   description: string;
   quote?: string;
   featured?: boolean;
+  /** Official showcase portrait. Characters with a portrait appear in the main five. */
+  portrait?: string;
+  showcase?: boolean;
 }
 
 /** Spoiler-safe profiles, written from each character's first appearance. */
 export const characters: Character[] = [
   {
-    name: "Maya Voss-Keda",
+    name: "Maya",
     affiliation: "Median",
-    role: "Systems technician, Facility Sigma-12",
+    role: "Engineer and technician, Facility Sigma-12",
     book: 1,
     featured: true,
+    showcase: true,
+    portrait: "/images/characters/maya.jpg",
     description:
-      "Twenty-eight, and the seventh generation of the Lineage of Sanctuary. Maintains the atmospheric systems and files honest reports about dishonest things. Reads rooms the way other people read faces, lays her tools out in a fixed order, and carries a brass key that opens nothing.",
+      "A resourceful engineer and technician who keeps Facility Sigma-12 running. When she chooses compassion over the order she was given, she sets the escape in motion.",
     quote: "A number you cannot convert back into a person is a number you have already agreed to.",
   },
   {
     name: "Ellie",
     affiliation: "Eternal",
-    role: "Prisoner of chamber E-2847",
+    role: "Lead protagonist",
     book: 1,
     featured: true,
+    showcase: true,
+    portrait: "/images/characters/ellie.jpg",
     description:
-      "Held at Sigma-12 and conscious throughout her detention. She refuses to say how long she has been there. Ellie is the survival name.",
+      "An Eternal held at Facility Sigma-12, conscious throughout her detention. She will not say how long she has been there. The name she answers to is Ellie.",
   },
   {
-    name: "Bram of the Verdant Line",
+    name: "Bram",
     affiliation: "Primal",
-    role: "Keeper of a sanctuary in the Reclaimed Territories",
+    role: "Soldier and protector from the Reclaimed Territories",
     book: 1,
     featured: true,
+    showcase: true,
+    portrait: "/images/characters/bram.jpg",
     description:
-      "Built a self-contained sanctuary and lived in it alone for forty years. His brother Callen believed the Territories should open. Bram has been arguing with him since he died.",
+      "A battle-hardened soldier and protector from the Reclaimed Territories. He keeps a sanctuary in the wild and stands between the people he guards and the world that hunts them.",
   },
   {
-    name: "Dominic Vex",
+    name: "Dominic",
     affiliation: "Immortal",
-    role: "Heir of House Vex",
+    role: "Sharp-minded advocate",
     book: 1,
     featured: true,
+    showcase: true,
+    portrait: "/images/characters/dominic.jpg",
     description:
-      "One hundred and seven. Administers the extraction programme and is extremely good at it. Those who earn it are eventually allowed to call him Dom.",
+      "A sharp-minded advocate caught between the divided world and the awakening of EDEN. He knows the old order from the inside, and the questions it cannot answer.",
+  },
+  {
+    name: "Areia",
+    affiliation: "Synthetic",
+    role: "Reconstructed Echo Android (R.E.A.)",
+    book: 1,
+    featured: true,
+    showcase: true,
+    portrait: "/images/characters/areia.jpg",
+    description:
+      "A Reconstructed Echo Android who bridges human conscience and machine design. She asks what a made mind owes the people who built it, and the people it was built to serve.",
   },
   {
     name: "Aurelius Vex",
@@ -126,5 +149,5 @@ export const characters: Character[] = [
 ];
 
 export const affiliations: Affiliation[] = [
-  "Median", "Eternal", "Primal", "Immortal", "Hybrid", "Mind", "Custodian", "The First",
+  "Median", "Eternal", "Primal", "Immortal", "Hybrid", "Synthetic", "Mind", "Custodian", "The First",
 ];

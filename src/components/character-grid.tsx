@@ -13,6 +13,7 @@ const affiliationTone: Record<Affiliation, string> = {
   Primal: "text-ember border-ember/40",
   Immortal: "text-gold-bright border-gold/50",
   Hybrid: "text-cyan border-cyan/40",
+  Synthetic: "text-cyan border-cyan/40",
   Mind: "text-cyan border-cyan/40",
   Custodian: "text-parchment border-parchment/40",
   "The First": "text-verdant border-verdant/40",
@@ -60,12 +61,13 @@ export function CharacterGrid() {
       sealed
         ? []
         : characters
+            .filter((c) => !c.showcase)
             .filter((c) => c.book <= Number(scope))
             .filter((c) => filter === "All" || c.affiliation === filter),
     [scope, filter, sealed]
   );
   const present = new Set(
-    sealed ? [] : characters.filter((c) => c.book <= Number(scope)).map((c) => c.affiliation)
+    sealed ? [] : characters.filter((c) => !c.showcase && c.book <= Number(scope)).map((c) => c.affiliation)
   );
 
   return (

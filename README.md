@@ -17,7 +17,7 @@ with no server, so it's hosted free on GitHub Pages at **<https://edensechosaga.
 | All books + where to buy | `/books/` |
 | One page per book: cover, back-cover copy, introduction, chapter-one excerpt, details, contents, buy panel | `/books/<slug>/` |
 | World & glossary (lineages, timeline, spoiler-aware searchable glossary) | `/world/` |
-| Characters (spoiler-aware, filter by lineage) | `/characters/` |
+| Characters (official portraits of the five leads, plus a spoiler-aware Book One cast) | `/characters/` |
 | About the author | `/author/` |
 | Contact form + newsletter sign-up | `/contact/` |
 
@@ -44,7 +44,8 @@ npx serve out     # preview the production build
 | Site URL / base path (hosting location) | `src/config/deployment.ts` |
 | Book copy (blurbs, excerpts, details, chapters) | `src/content/books.ts` |
 | Glossary, lineages, timeline | `src/content/world.ts` |
-| Characters | `src/content/characters.ts` |
+| Characters | `src/content/characters.ts`, `src/content/featured-characters.ts` |
+| Character portraits | `public/images/characters/` |
 | Colors and fonts | `src/app/globals.css`, `src/app/layout.tsx` |
 
 ### Setting purchase links
