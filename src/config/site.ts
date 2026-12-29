@@ -42,8 +42,9 @@ export const siteConfig = {
 
   /** Add profile URLs as they go live; empty entries are hidden. */
   social: {
-    instagram: "",
-    facebook: "",
+    instagram: "https://www.instagram.com/edensechosaga/",
+    facebook: "https://www.facebook.com/1538486682682006",
+    threads: "https://www.threads.com/@edensechosaga",
     x: "",
     tiktok: "",
     goodreads: "",

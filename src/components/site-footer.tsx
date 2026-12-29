@@ -9,6 +9,7 @@ import { Filigree } from "@/components/ornaments";
 const socialLabels: Record<string, string> = {
   instagram: "Instagram",
   facebook: "Facebook",
+  threads: "Threads",
   x: "X",
   tiktok: "TikTok",
   goodreads: "Goodreads",
@@ -35,7 +36,7 @@ export function SiteFooter() {
             <ul className="flex flex-wrap gap-4 text-sm">
               {socials.map(([key, url]) => (
                 <li key={key}>
-                  <a href={url} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-gold">
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-gold">
                     {socialLabels[key] ?? key}
                   </a>
                 </li>
