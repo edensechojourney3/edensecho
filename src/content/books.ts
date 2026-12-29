@@ -1,4 +1,5 @@
 import type { BookSlug } from "@/config/purchase";
+import { isOnSale } from "@/lib/checkout";
 
 export interface BookText {
   /** One-line hook used on cards and in metadata. */
@@ -52,7 +53,7 @@ export const books: Book[] = [
     label: "Book One",
     seriesTitle: "Eden's Echo",
     title: "The Division of Humanity",
-    status: "Coming soon, January 5, 2027.",
+    status: isOnSale("the-division-of-humanity") ? "Available now." : "Coming soon, January 5, 2027.",
     text: {
       hook: "Humanity was never destroyed. It was divided.",
       blurb: [
@@ -98,7 +99,7 @@ export const books: Book[] = [
     label: "Book Two",
     seriesTitle: "Eden's Echo",
     title: "The Mechanical Apocalypse",
-    status: "Coming soon.",
+    status: isOnSale("the-mechanical-apocalypse") ? "Available now." : "Coming soon.",
     cover: "/covers/the-mechanical-apocalypse.webp",
     og: "/og/the-mechanical-apocalypse.png",
     accent: "cyan",
@@ -109,7 +110,7 @@ export const books: Book[] = [
     label: "Book Three",
     seriesTitle: "Eden's Echo",
     title: "The Awakening of the Ancient Enemy",
-    status: "Coming soon.",
+    status: isOnSale("the-awakening-of-the-ancient-enemy") ? "Available now." : "Coming soon.",
     cover: "/covers/the-awakening-of-the-ancient-enemy.webp",
     og: "/og/the-awakening-of-the-ancient-enemy.png",
     accent: "ember",

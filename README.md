@@ -50,27 +50,22 @@ npx serve out     # preview the production build
 
 ### Setting purchase links
 
-Everything about buying lives in **`src/config/purchase.ts`**. Each book has `paperback`, `hardcover` and
-`ebook` entries:
+Manage purchase links in **`src/config/purchase.ts`**. Each book has separate `paperback`, `hardcover`,
+`ebook` and `audiobook` entries. For example, Book One starts with these audiobook settings.
 
 ```ts
-"the-division-of-humanity": {
-  paperback: offer({
-    isbn: "978-1-XXXX-XXXX-X",
-    price: "$18.99",
-    retailers: {
-      ingramspark: "https://shop.ingramspark.com/b/...",
-      amazon: "https://www.amazon.com/dp/...",
-      barnesandnoble: "https://www.barnesandnoble.com/w/...",
-    },
-  }),
-  ...
-}
+audiobook: offer({
+  price: "$19.99",
+  retailers: { spotify: "", barnesandnoble: "", kobo: "" },
+}),
 ```
 
-- **Empty link = "Coming soon".** Readers see the retailer marked "Coming soon", and if a format has no live links
-  at all they get a **Notify me** sign-up tagged with that book and format.
-- **Paste a URL and it goes live** on the next deploy. `bookshop` (Bookshop.org) is also supported.
+- Confirm each store has accepted the edition and open its public product page before adding the HTTPS link.
+  Approval is manual. Leave unconfirmed stores blank. Only configured listings appear in the chooser.
+- The first live link switches that format to **Order Now** on the next deployment. Other formats keep
+  **Coming Soon** until their own links are ready. A **Notify me** form appears if sign-ups are enabled.
+- To support another store, add its ID to `RetailerId` and its name to `retailerLabels` in the same file,
+  then add its verified listing to the relevant format. Remove a link to hide that store again.
 - Set `available: false` to hide a format entirely.
 - **Selling direct:** paste a checkout URL into `direct.url` and a "Buy direct from the author" button appears
   above the retailers. A [Stripe Payment Link](https://stripe.com/payments/payment-links) (`https://buy.stripe.com/...`)
@@ -183,5 +178,5 @@ the domain is appended, so re-run this script after switching domains.
 - **Books Two and Three are in "coming soon" mode.** In `src/content/books.ts` they have a `status` line and no
   `text`, so their pages, the home page and the books index show only title, subtitle, cover and buy/notify
   button. To publish a blurb, introduction, excerpt and contents, add a `text: { ... }` block shaped like Book One.
-- **Book One** is listed as Coming soon, January 5, 2027, until that release date. Purchase URLs in
-  `src/config/purchase.ts` stay empty until retailer listings are ready.
+- **Book One** displays its planned January 5, 2027 release until the first purchase link goes live.
+  Dates alone do not enable orders. Confirm each listing before adding it in `src/config/purchase.ts`.
