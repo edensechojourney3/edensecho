@@ -62,20 +62,19 @@ export const books: Book[] = [
         "In a world built on hierarchy, secrecy, and extraction, unity may be humanity's last hope.",
       ],
       introduction: [
-        "In the beginning, God made the heavens and the earth. When the earth was finished he planted a garden in it, and in the middle of the garden he planted two trees. One was the Tree of Life. One was the Tree of the Knowledge of Good and Evil.",
-        "He put a man and a woman in the garden and gave them their work, which was to govern what had been made and to keep it, and he gave them one instruction.",
-        "The second tree was not theirs. They were told so plainly, and they were told what would follow, and that was the whole of it. No second warning. No correction. No voice in the evening asking what they had decided.",
+        "In the beginning, God made the heavens and the earth. When the earth was created, He planted a garden in it, and in the middle of the garden He planted two trees. One was the Tree of Life. One was the Tree of the Knowledge of Good and Evil.",
+        "He put a man and a woman in the garden to govern what had been made and to keep it, and He gave them one instruction.",
+        "They could eat anything that grew in the garden except the fruit of the second tree. They were told what would happen if they ate it.",
         "Every other decision was left to them.",
       ],
       excerpt: {
         chapter: "Chapter 1 · Seventeen Minutes",
         paragraphs: [
           "Maya Voss-Keda had seventeen minutes to decide whether she was still the woman she had spent twenty-eight years pretending to be.",
-          "Facility Sigma-12 was quiet at 02:13, the hour when even Immortal administrators preferred automation to supervision. White corridors curved through the extraction complex like arteries through a machine too large to understand from inside.",
-          "Every surface had been designed to imply cleanliness. The walls were poured rather than assembled, so there were no joints for a technician to catch a fingernail on and no seams for a prisoner to work at. The lighting was soft and cast almost no shadow. That meant after a full shift your eyes ached from the effort of finding edges.",
-          "The air smelled faintly of antiseptic and cedar. The cedar was artificial. Maya knew because she maintained the atmospheric systems. Twice a month she replaced the scent cartridges in the western manifold, signed for the delivery, and filed the requisition under environmental morale.",
-          "Somewhere in this building's history there had been a meeting. People had sat around a table and discussed what a facility where human beings were emptied of their own tissue ought to smell like, and somebody had said forest, and somebody else had approved a budget.",
-          "That was the part nobody outside understood. Sigma-12 was not a dungeon. It was a workplace.",
+          "The alert that brought her into Extraction Wing E came in at 02:13, the hour when even Immortal administrators preferred automation to supervision. Pressure instability in chamber E-2847. Inspect the valve, replace a seal, sign a report, leave. Maya had done it so often she could have done it asleep, and she walked there the way she always did, tool bag on one shoulder and no hurry in her at all, because hurry was a thing cameras noticed.",
+          "The corridor curved ahead of her, white from floor to ceiling. The walls had been poured rather than assembled, so there were no joints for a technician to catch a fingernail on and no seams for a prisoner to work at. The lighting was soft and cast almost no shadow. By the end of a full shift your eyes ached from hunting for edges.",
+          "The air smelled faintly of antiseptics and cedar. The cedar was artificial. Maya knew because she maintained the atmospheric systems. Twice a month she replaced the scent cartridges in the western manifold, signed for the delivery, and filed the requisition under environmental morale. Somewhere in this building’s history there was a meeting. People had sat around a table and discussed what a facility where human beings were emptied of their own tissue ought to smell like. Somebody had said forest, and somebody else had approved a budget.",
+          "She passed the freight elevators and the safety board beside them: four hundred and twelve days without a reportable staff injury. A shift technician named Berrin updated the number every morning with a dry marker and genuine pride. That was the part nobody outside understood. Sigma-12 was not a dungeon. It was a workplace.",
         ],
       },
       chapters: [
