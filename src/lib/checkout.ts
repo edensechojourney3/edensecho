@@ -19,8 +19,18 @@ export interface FormatAvailability {
   price: string;
   isbn: string;
   options: PurchaseOption[];
-  /** Retailers listed in config whose link is still empty. */
-  pending: string[];
+}
+
+// Listing approval is manual. Ignore blank entries, invalid links and store homepages.
+function listingUrl(value: string) {
+  if (!value.trim()) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password || url.pathname === "/") return null;
+    return url.href;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -30,9 +40,8 @@ export interface FormatAvailability {
  * GitHub Pages cannot host) and return it as the `direct` option.
  */
 function resolveDirect(offer: FormatOffer): PurchaseOption | null {
-  if (offer.direct.url) {
-    return { kind: "direct", label: "Buy direct from the author", url: offer.direct.url };
-  }
+  const url = listingUrl(offer.direct.url);
+  if (url) return { kind: "direct", label: "Buy direct from the author", url };
   return null;
 }
 
@@ -43,14 +52,15 @@ export function getFormats(slug: BookSlug): FormatAvailability[] {
     .map((id) => {
       const offer = config[id];
       const options: PurchaseOption[] = [];
-      const pending: string[] = [];
       const direct = resolveDirect(offer);
       if (direct) options.push(direct);
-      for (const [rid, url] of Object.entries(offer.retailers) as [RetailerId, string][]) {
-        if (url) options.push({ kind: "retailer", id: rid, label: retailerLabels[rid], url });
-        else pending.push(retailerLabels[rid]);
+      for (const [rid, value] of Object.entries(offer.retailers) as [RetailerId, string][]) {
+        const url = listingUrl(value);
+        if (!url) continue;
+        const label = rid === "spotify" ? "Listen on Spotify" : `Buy on ${retailerLabels[rid]}`;
+        options.push({ kind: "retailer", id: rid, label, url });
       }
-      return { id, ...formatLabels[id], price: offer.price, isbn: offer.isbn, options, pending };
+      return { id, ...formatLabels[id], price: offer.price, isbn: offer.isbn, options };
     });
 }
 

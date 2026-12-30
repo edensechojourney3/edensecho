@@ -24,10 +24,12 @@ export function BuyDialog({
   book,
   className,
   variant = "default",
+  showBookLabel = false,
 }: {
   book: BookRef;
   className?: string;
   variant?: "default" | "outline";
+  showBookLabel?: boolean;
 }) {
   const onSale = isOnSale(book.slug);
   return (
@@ -39,11 +41,11 @@ export function BuyDialog({
           className
         )}
       >
-        <ShoppingBagIcon />
-        {onSale ? "Buy the book" : "Formats & pre-release"}
+        <ShoppingBagIcon aria-hidden="true" />
+        {showBookLabel ? book.label : onSale ? "Order Now" : "View formats"}
       </DialogTrigger>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto border-gold/25 bg-abyss sm:max-w-2xl">
-        <DialogHeader className="flex-row items-center gap-4 text-left">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto bg-abyss ring-gold/30 sm:max-w-2xl sm:p-6">
+        <DialogHeader className="flex-row items-center gap-4 pr-5 text-left">
           <Image
             src={asset(book.cover)}
             alt=""
@@ -53,13 +55,13 @@ export function BuyDialog({
           />
           <div className="flex flex-col gap-1">
             <p className="eyebrow">Eden&rsquo;s Echo · {book.label}</p>
-            <DialogTitle className="font-display text-gilded text-xl tracking-wide">{book.title}</DialogTitle>
-            <DialogDescription className="font-serif text-base">
-              {onSale ? "Pick a format, then a retailer." : "Retail listings are on the way. Choose a format to be notified."}
+            <DialogTitle className="font-display text-gilded text-xl leading-snug tracking-wide">{book.title}</DialogTitle>
+            <DialogDescription className="sr-only">
+              Choose a format to check availability and see where to buy.
             </DialogDescription>
           </div>
         </DialogHeader>
-        <BuyOptions slug={book.slug} title={book.title} />
+        <BuyOptions slug={book.slug} title={book.title} inDialog />
       </DialogContent>
     </Dialog>
   );

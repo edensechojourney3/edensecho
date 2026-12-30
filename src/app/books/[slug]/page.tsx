@@ -158,8 +158,8 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
             <div className="flex flex-col gap-6">
               <SectionHeading align="left" eyebrow="Get the book" title="Formats & retailers" />
               <p className="font-serif text-lg text-muted-foreground">
-                Printed on cream paper in a 6 × 9 in trim through IngramSpark, and available to order from any bookstore.
-                Signed copies direct from the author are planned.
+                Read on paper or on your e-reader, or listen to the audiobook. The paperback and jacketed
+                hardcover are printed on cream paper in a 6 × 9 inch trim.
               </p>
               <Accordion className="border-t border-border">
                 <AccordionItem value="contents">
@@ -179,7 +179,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
                 </AccordionItem>
               </Accordion>
             </div>
-            <div className="relative rounded-xl border border-gold/20 bg-card p-6 md:p-8">
+            <div className="relative self-start rounded-xl border border-gold/20 bg-card p-3 sm:p-6">
               <CornerFrame />
               <BuyOptions slug={book.slug} title={book.title} />
             </div>

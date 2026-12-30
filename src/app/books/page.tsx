@@ -69,15 +69,15 @@ export default function BooksPage() {
         id="buy"
         className="mt-24 scroll-mt-24 rounded-2xl border border-gold/20 bg-card p-8 text-center md:p-12"
       >
-        <SectionHeading eyebrow="Where to buy" title="Paperback, hardcover and eBook">
-          Eden&rsquo;s Echo is published through IngramSpark and will be available from Amazon, Barnes &amp; Noble and
-          bookstores everywhere, with signed copies direct from the author to follow. Choose a book to see live formats.
+        <SectionHeading eyebrow="Where to buy" title="Choose your book">
+          Select a title to see paperback, hardcover, eBook and audiobook options.
         </SectionHeading>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           {books.map((book) => (
             <BuyDialog
               key={book.slug}
               book={book}
+              showBookLabel
               variant="outline"
               className="border-gold/40 bg-transparent"
             />

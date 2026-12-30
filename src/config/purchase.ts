@@ -2,8 +2,8 @@
  * Where to buy each book. This is the only file you need to edit when a
  * retailer listing or direct-sale link goes live.
  *
- * - Paste a URL into any empty "" to switch that button from "Coming soon" to live.
- * - Leave a URL empty and readers see "Coming soon" with a "Notify me" sign-up.
+ * - Only add a verified HTTPS listing for this specific book and format.
+ * - Empty links stay hidden. The first listing enables Order Now for that format.
  * - `direct` is for selling from the site yourself. A Stripe Payment Link
  *   (https://buy.stripe.com/...) works as-is on a static site; paste it into `url`.
  *   `stripePriceId` is reserved for a future embedded Stripe Checkout and is
@@ -17,9 +17,9 @@ export type BookSlug =
   | "the-mechanical-apocalypse"
   | "the-awakening-of-the-ancient-enemy";
 
-export type FormatId = "paperback" | "hardcover" | "ebook";
+export type FormatId = "paperback" | "hardcover" | "ebook" | "audiobook";
 
-export type RetailerId = "ingramspark" | "amazon" | "barnesandnoble" | "bookshop";
+export type RetailerId = "ingramspark" | "amazon" | "barnesandnoble" | "bookshop" | "spotify" | "kobo";
 
 export interface DirectSale {
   url: string;
@@ -36,8 +36,9 @@ export interface FormatOffer {
 
 export const formatLabels: Record<FormatId, { label: string; detail: string }> = {
   paperback: { label: "Paperback", detail: "6 × 9 in trade paperback" },
-  hardcover: { label: "Hardcover", detail: "6 × 9 in case laminate" },
-  ebook: { label: "eBook", detail: "Kindle, Nook and other e-readers" },
+  hardcover: { label: "Hardcover", detail: "6 × 9 in hardcover with dust jacket" },
+  ebook: { label: "eBook", detail: "Digital edition for e-readers" },
+  audiobook: { label: "Audiobook", detail: "Digital audio edition" },
 };
 
 export const retailerLabels: Record<RetailerId, string> = {
@@ -45,6 +46,8 @@ export const retailerLabels: Record<RetailerId, string> = {
   amazon: "Amazon",
   barnesandnoble: "Barnes & Noble",
   bookshop: "Bookshop.org",
+  spotify: "Spotify",
+  kobo: "Kobo",
 };
 
 const emptyDirect: DirectSale = { url: "", stripePriceId: "" };
@@ -62,18 +65,24 @@ function offer(overrides: Partial<FormatOffer> = {}): FormatOffer {
 
 export const purchaseConfig: Record<BookSlug, Record<FormatId, FormatOffer>> = {
   "the-division-of-humanity": {
-    paperback: offer(),
-    hardcover: offer(),
-    ebook: offer({ retailers: { amazon: "", barnesandnoble: "" } }),
+    paperback: offer({ price: "$16.99" }),
+    hardcover: offer({ price: "$34.99" }),
+    ebook: offer({ price: "$9.99", retailers: { amazon: "", barnesandnoble: "" } }),
+    audiobook: offer({
+      price: "$19.99",
+      retailers: { spotify: "", barnesandnoble: "", kobo: "" },
+    }),
   },
   "the-mechanical-apocalypse": {
     paperback: offer(),
     hardcover: offer(),
     ebook: offer({ retailers: { amazon: "", barnesandnoble: "" } }),
+    audiobook: offer({ retailers: {} }),
   },
   "the-awakening-of-the-ancient-enemy": {
     paperback: offer(),
     hardcover: offer(),
     ebook: offer({ retailers: { amazon: "", barnesandnoble: "" } }),
+    audiobook: offer({ retailers: {} }),
   },
 };
