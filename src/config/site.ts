@@ -53,7 +53,7 @@ export const siteConfig = {
     facebook: "https://www.facebook.com/1538486682682006",
     threads: "https://www.threads.com/@edensechosaga",
     x: "",
-    tiktok: "",
+    tiktok: "https://www.tiktok.com/@edens.echo6",
     goodreads: "",
   },
 } as const;
