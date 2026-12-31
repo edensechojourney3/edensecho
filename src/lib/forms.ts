@@ -55,7 +55,12 @@ export async function subscribe(email: string, interest?: string) {
   await postFormspree(endpoint, { email, ...(interest ? { interest } : {}), _subject: "Eden's Echo newsletter sign-up" });
 }
 
-export async function sendContact(data: { name: string; email: string; message: string; botcheck: boolean }) {
+export async function sendContact(data: {
+  name: string;
+  email: string;
+  message: string;
+  hCaptchaResponse: string;
+}) {
   const accessKey = siteConfig.forms.web3formsAccessKey.trim();
   if (!accessKey) {
     throw new Error("The contact form is not available. Please write to us by email.");
@@ -72,7 +77,7 @@ export async function sendContact(data: { name: string; email: string; message: 
       subject: "Message from the Eden's Echo website",
       from_name: "Eden's Echo website",
       replyto: data.email,
-      botcheck: data.botcheck,
+      "h-captcha-response": data.hCaptchaResponse,
     }),
   });
 

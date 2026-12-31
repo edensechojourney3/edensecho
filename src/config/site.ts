@@ -3,11 +3,11 @@
  * changes take effect on the next deploy.
  *
  * Forms run entirely in the browser (the site is a static export on GitHub
- * Pages). The contact form posts to Web3Forms. Paste the Web3Forms access key
- * into `forms.web3formsAccessKey` below, or set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`
- * at build time. Leave the key empty and the form stays hidden; visitors see
- * `contactEmail` instead. The newsletter still shows a "coming soon" state
- * until its own endpoint is set.
+ * Pages). The contact form posts to Web3Forms and uses Web3Forms' free hCaptcha.
+ * The Web3Forms access key lives in `forms.web3formsAccessKey` below, and
+ * `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` can override it at build time. Leave the
+ * key empty and the form stays hidden; visitors see `contactEmail` instead.
+ * The newsletter still shows a "coming soon" state until its own endpoint is set.
  * `NEXT_PUBLIC_*` environment variables override the values below at build time.
  */
 
@@ -33,9 +33,10 @@ export const siteConfig = {
   forms: {
     /**
      * Web3Forms access key. This value is public by design.
-     * Paste the key from https://web3forms.com here:
+     * Override at build time with NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY if needed.
      */
-    web3formsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "",
+    web3formsAccessKey:
+      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "40181038-ecb5-49a8-b123-843192875cda",
     newsletter: {
       provider: (process.env.NEXT_PUBLIC_NEWSLETTER_PROVIDER || "buttondown") as NewsletterProvider,
       /**

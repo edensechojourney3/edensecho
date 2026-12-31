@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { CheckIcon, Loader2Icon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,9 @@ import { contactFormEnabled, isValidEmail, sendContact } from "@/lib/forms";
 const NAME_MAX = 100;
 const EMAIL_MAX = 254;
 const MESSAGE_MAX = 5000;
+/** Web3Forms free-plan hCaptcha site key. Public by design. */
+const HCAPTCHA_SITE_KEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+const CAPTCHA_LOAD_TIMEOUT_MS = 12000;
 
 type Fields = { name: string; email: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
@@ -53,21 +57,48 @@ function EmailFallback({ intro }: { intro: string }) {
   );
 }
 
+function EmailLink() {
+  return (
+    <a
+      href={`mailto:${siteConfig.contactEmail}`}
+      className="break-words underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+    >
+      {siteConfig.contactEmail}
+    </a>
+  );
+}
+
 export function ContactForm() {
   const formId = useId();
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  const captchaRef = useRef<HCaptcha>(null);
   const [fields, setFields] = useState<Fields>({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [submitError, setSubmitError] = useState("");
-  const [botcheck, setBotcheck] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaReady, setCaptchaReady] = useState(false);
+  const [captchaFailed, setCaptchaFailed] = useState(false);
+  const [compactCaptcha, setCompactCaptcha] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 359px)");
+    const update = () => setCompactCaptcha(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (captchaReady || captchaFailed) return;
+    const timer = window.setTimeout(() => setCaptchaFailed(true), CAPTCHA_LOAD_TIMEOUT_MS);
+    return () => window.clearTimeout(timer);
+  }, [captchaReady, captchaFailed]);
 
   if (!contactFormEnabled()) {
-    return (
-      <EmailFallback intro="The contact form is not available yet. Please write to us at:" />
-    );
+    return <EmailFallback intro="The contact form is not available yet. Please write to us at:" />;
   }
 
   if (status === "success") {
@@ -83,6 +114,11 @@ export function ContactForm() {
       </div>
     );
   }
+
+  const resetCaptcha = () => {
+    captchaRef.current?.resetCaptcha();
+    setCaptchaToken("");
+  };
 
   const set = (key: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFields((current) => ({ ...current, [key]: e.target.value }));
@@ -106,7 +142,17 @@ export function ContactForm() {
       return;
     }
 
-    if (botcheck) return;
+    if (captchaFailed) {
+      setStatus("error");
+      setSubmitError("The spam check could not load.");
+      return;
+    }
+
+    if (!captchaToken) {
+      setStatus("error");
+      setSubmitError("Please complete the spam check before sending.");
+      return;
+    }
 
     setStatus("submitting");
     setSubmitError("");
@@ -115,10 +161,12 @@ export function ContactForm() {
         name: fields.name.trim(),
         email: fields.email.trim(),
         message: fields.message.trim(),
-        botcheck,
+        hCaptchaResponse: captchaToken,
       });
+      resetCaptcha();
       setStatus("success");
     } catch (err) {
+      resetCaptcha();
       setStatus("error");
       setSubmitError(err instanceof Error ? err.message : "The message could not be sent. Please try again.");
     }
@@ -210,18 +258,45 @@ export function ContactForm() {
         {fieldError("message")}
       </div>
 
-      <div className="hidden" aria-hidden="true">
-        <label htmlFor={`${formId}-botcheck`}>Leave this field empty</label>
-        <input
-          id={`${formId}-botcheck`}
-          type="checkbox"
-          name="botcheck"
-          tabIndex={-1}
-          autoComplete="off"
-          checked={botcheck}
-          onChange={(e) => setBotcheck(e.target.checked)}
-          style={{ display: "none" }}
-        />
+      <div className="flex min-w-0 flex-col gap-2">
+        <p id={`${formId}-captcha-label`} className="text-sm font-medium">
+          Spam check <span className="text-gold">*</span>
+        </p>
+        <div
+          className="max-w-full overflow-x-auto"
+          role="group"
+          aria-labelledby={`${formId}-captcha-label`}
+        >
+          <HCaptcha
+            key={compactCaptcha ? "compact" : "normal"}
+            ref={captchaRef}
+            sitekey={HCAPTCHA_SITE_KEY}
+            reCaptchaCompat={false}
+            theme="dark"
+            size={compactCaptcha ? "compact" : "normal"}
+            onLoad={() => {
+              setCaptchaReady(true);
+              setCaptchaFailed(false);
+            }}
+            onVerify={(token) => {
+              setCaptchaToken(token);
+              if (submitError === "Please complete the spam check before sending.") {
+                setStatus("idle");
+                setSubmitError("");
+              }
+            }}
+            onExpire={() => setCaptchaToken("")}
+            onError={(event) => {
+              setCaptchaToken("");
+              if (!captchaReady || event === "script-error") setCaptchaFailed(true);
+            }}
+          />
+        </div>
+        {captchaFailed && (
+          <p role="alert" className="text-sm text-destructive">
+            The spam check could not load. Please write to <EmailLink />.
+          </p>
+        )}
       </div>
 
       <div id={`${formId}-status`} aria-live="polite" className="min-h-5">
@@ -232,14 +307,7 @@ export function ContactForm() {
         )}
         {status === "error" && (
           <p role="alert" className="text-sm text-destructive">
-            {submitError} You can also write to{" "}
-            <a
-              href={`mailto:${siteConfig.contactEmail}`}
-              className="break-words underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-            >
-              {siteConfig.contactEmail}
-            </a>
-            .
+            {submitError} You can also write to <EmailLink />.
           </p>
         )}
       </div>
