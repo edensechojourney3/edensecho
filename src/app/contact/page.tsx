@@ -44,7 +44,7 @@ export default function ContactPage() {
       </SectionHeading>
 
       <div className="mt-14 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-        <section aria-labelledby="contact-heading" className="relative rounded-xl border border-gold/20 bg-card p-6 md:p-10">
+        <section aria-labelledby="contact-heading" className="relative rounded-xl border border-gold/20 bg-card p-4 sm:p-6 md:p-10">
           <CornerFrame />
           <h2 id="contact-heading" className="mb-6 font-display text-2xl tracking-wide text-gold-bright">
             Send a message
