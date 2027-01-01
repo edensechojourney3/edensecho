@@ -37,6 +37,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={isActive(pathname, item.href) ? "page" : undefined}
               className={cn(
                 "rounded-md px-3 py-2 font-display text-xs tracking-[0.18em] uppercase transition-colors",
                 isActive(pathname, item.href) ? "text-gold-bright" : "text-muted-foreground hover:text-gold"
@@ -66,6 +67,7 @@ export function SiteHeader() {
               <SheetClose
                 render={<Link href="/" />}
                 nativeButton={false}
+                aria-current={pathname === "/" ? "page" : undefined}
                 className={cn(
                   "rounded-md px-3 py-3 font-display text-sm tracking-[0.18em] uppercase",
                   pathname === "/" ? "text-gold-bright" : "text-muted-foreground"
@@ -78,6 +80,7 @@ export function SiteHeader() {
                   key={item.href}
                   render={<Link href={item.href} />}
                   nativeButton={false}
+                  aria-current={isActive(pathname, item.href) ? "page" : undefined}
                   className={cn(
                     "rounded-md px-3 py-3 font-display text-sm tracking-[0.18em] uppercase",
                     isActive(pathname, item.href) ? "text-gold-bright" : "text-muted-foreground"

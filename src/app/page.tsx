@@ -70,6 +70,12 @@ export default function HomePage() {
                 Explore the world
               </Link>
             </div>
+            <Link
+              href="/saga/"
+              className="font-display text-sm tracking-[0.18em] text-gold uppercase hover:text-gold-bright"
+            >
+              Watch the trailer
+            </Link>
           </div>
 
           <div className="relative mx-auto flex h-[420px] w-full max-w-[560px] items-center justify-center sm:h-[520px]">
