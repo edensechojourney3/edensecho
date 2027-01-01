@@ -74,7 +74,7 @@ export default function SagaPage() {
               href="https://creativecommons.org/licenses/by/4.0/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-parchment/90 underline decoration-gold/40 underline-offset-4 hover:text-gold"
+              className="whitespace-nowrap text-parchment/90 underline decoration-gold/40 underline-offset-4 hover:text-gold"
             >
               CC BY 4.0
             </a>
