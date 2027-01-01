@@ -64,6 +64,7 @@ export const copyrightNotice =
 
 export const navItems = [
   { href: "/books/", label: "The Books" },
+  { href: "/saga/", label: "Saga" },
   { href: "/world/", label: "World & Glossary" },
   { href: "/characters/", label: "Characters" },
   { href: "/author/", label: "The Author" },

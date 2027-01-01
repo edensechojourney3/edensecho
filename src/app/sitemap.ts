@@ -6,7 +6,7 @@ import { books } from "@/content/books";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", "/books/", ...books.map((b) => `/books/${b.slug}/`), "/world/", "/characters/", "/author/", "/contact/"];
+  const paths = ["/", "/books/", ...books.map((b) => `/books/${b.slug}/`), "/saga/", "/world/", "/characters/", "/author/", "/contact/"];
   return paths.map((path) => ({
     url: `${siteConfig.url}${path}`,
     changeFrequency: "monthly",

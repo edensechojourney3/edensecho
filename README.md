@@ -16,6 +16,7 @@ with no server, so it's hosted free on GitHub Pages at **<https://edensechosaga.
 | Trilogy home (hero, premise, the three books, the four lineages, newsletter) | `/` |
 | All books + where to buy | `/books/` |
 | One page per book: cover, back-cover copy, introduction, chapter-one excerpt, details, contents, buy panel | `/books/<slug>/` |
+| Saga: cinematic trailer and the three coming seasons | `/saga/` |
 | World & glossary (lineages, timeline, spoiler-aware searchable glossary) | `/world/` |
 | Characters (official portraits of the five leads and the Book One supporting cast) | `/characters/` |
 | About the author | `/author/` |
@@ -46,6 +47,7 @@ npx serve out     # preview the production build
 | Glossary, lineages, timeline | `src/content/world.ts` |
 | Characters | `src/content/characters.ts`, `src/content/featured-characters.ts` |
 | Character portraits and full-length images | `public/images/characters/` |
+| Saga trailer and poster frame | `public/video/` |
 | Colors and fonts | `src/app/globals.css`, `src/app/layout.tsx` |
 
 ### Setting purchase links
