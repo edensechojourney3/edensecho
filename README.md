@@ -45,7 +45,7 @@ npx serve out     # preview the production build
 | Book copy (blurbs, excerpts, details, chapters) | `src/content/books.ts` |
 | Glossary, lineages, timeline | `src/content/world.ts` |
 | Characters | `src/content/characters.ts`, `src/content/featured-characters.ts` |
-| Character portraits | `public/images/characters/` |
+| Character portraits and full-length images | `public/images/characters/` |
 | Colors and fonts | `src/app/globals.css`, `src/app/layout.tsx` |
 
 ### Setting purchase links
