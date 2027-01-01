@@ -26,6 +26,7 @@ export function FeaturedCharacters({
           >
             <CharacterPortrait
               src={character.portrait}
+              fullBody={character.fullBody}
               name={character.name}
               priority={index < priorityCount}
               className="rounded-none ring-0"

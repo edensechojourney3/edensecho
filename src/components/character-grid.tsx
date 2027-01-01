@@ -135,6 +135,7 @@ export function CharacterGrid() {
                 {c.portrait ? (
                   <CharacterPortrait
                     src={c.portrait}
+                    fullBody={c.fullBody}
                     name={c.name}
                     className="rounded-none ring-0"
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
